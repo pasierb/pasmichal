@@ -2,6 +2,7 @@
 title: Automating Passport Status Check with n8n and Puppeteer
 description: "How I wired n8n and Puppeteer to poll the Polish Embassy site and ping me on Telegram the moment my passport was ready. No more daily manual checks."
 pubDate: "2025-05-14"
+category: "Engineering"
 heroImage: "../../assets/images/posts/n8n-puppeteer.webp"
 heroImageAlt: "The n8n workflow canvas, with a Puppeteer node feeding a Telegram notification step"
 ---

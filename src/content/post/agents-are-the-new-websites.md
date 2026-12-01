@@ -2,6 +2,7 @@
 title: "Agents are the New Websites: The Evolution of the Software Engineer"
 description: "How AI agents are reshaping the role of the software engineer."
 pubDate: "2026-02-13"
+category: "Applied AI"
 heroImage: "../../assets/images/posts/agents-are-the-new-websites-banner.webp"
 heroImageAlt: "Split illustration: on the left, 'Web Developer' crossed out above a figure falling through cracked ground beneath a laptop showing HTTP 404; on the right, 'AI Engineer' above a robot and a figure climbing blocks"
 originalUrl: "https://practicallyagents.com/articles/agents-are-the-new-websites/"

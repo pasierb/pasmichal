@@ -1,14 +1,22 @@
 [
 	{
-		"name": "Projects",
+		"name": "Work",
 		"url": "/projects"
 	},
 	{
-		"name": "Blog",
+		"name": "Writing",
 		"url": "/posts"
+	},
+	{
+		"name": "Speaking",
+		"url": "/podcasts"
 	},
 	{
 		"name": "About",
 		"url": "/about"
+	},
+	{
+		"name": "Contact",
+		"url": "/#contact"
 	}
 ]

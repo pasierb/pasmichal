@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatMonth } from "../lib/date";
+import { postHref } from "../lib/writing";
+
+interface Props {
+	post: CollectionEntry<"post">;
+	featured?: boolean;
+}
+
+const { post, featured = false } = Astro.props;
+const { pubDate, title, source, externalUrl, tags } = post.data;
+---
+
+<a
+  href={postHref(post)}
+  {...(externalUrl ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+  class:list={[
+    "group flex flex-col gap-1 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4",
+    !featured && "sm:flex-row sm:items-baseline sm:gap-6",
+  ]}
+>
+  <time
+    datetime={pubDate.toISOString()}
+    class:list={[
+      "shrink-0 font-label-mono text-secondary dark:text-secondary-dark",
+      !featured && "sm:w-24",
+    ]}
+  >
+    {formatMonth(pubDate)}
+  </time>
+  <span>
+    <span class="font-body-lg text-body-lg text-primary dark:text-primary-dark group-hover:underline decoration-1 underline-offset-4">{title}</span>
+    {source && (
+      <span class="ml-1.5 font-label-mono text-xs text-secondary dark:text-secondary-dark">
+        · {source}
+      </span>
+    )}
+    {externalUrl && (
+      <>
+        <span aria-hidden="true" class="ml-1.5 text-xs">↗</span>
+        <span class="sr-only">(opens in a new tab)</span>
+      </>
+    )}
+  </span>
+</a>
+{!featured && tags.length > 0 && (
+  <ul aria-label="Tags" role="list" class="mt-1 flex flex-wrap gap-x-3 gap-y-1 pl-0 font-label-mono text-xs text-secondary dark:text-secondary-dark sm:ml-30">
+    {tags.map((tag) => <li>{tag}</li>)}
+  </ul>
+)}

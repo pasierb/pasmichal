@@ -2,6 +2,7 @@
 title: "How I got to Google as a self-taught software engineer"
 description: "A self-taught engineer's journey to landing a Software Engineer role at Google, with practical strategies for preparing for FAANG interviews."
 pubDate: "2022-09-09"
+category: "Leadership & Career"
 heroImage: "../../assets/images/posts/google-zurich.jpg"
 heroImageAlt: "Me crouching with my son in front of a large Google logo on a black wall at the Google Zurich office, beside a signpost reading Schweiz, Suisse, Svizzera and Svizra"
 originalUrl: "https://dev.to/pasmichal/how-i-got-to-google-as-a-self-taught-software-engineer-3e27"

@@ -122,6 +122,19 @@ const {
     </header>
 
     {
+      type === "article" && (frontmatter.category || frontmatter.tags?.length > 0) && (
+        <ul aria-label="Article topics" role="list" class="-mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-2 font-label-mono text-xs text-secondary dark:text-secondary-dark">
+          {frontmatter.category && (
+            <li class="border border-border-main px-2 py-1 text-primary dark:border-border-main-dark dark:text-primary-dark">
+              {frontmatter.category}
+            </li>
+          )}
+          {frontmatter.tags?.map((tag: string) => <li>{tag}</li>)}
+        </ul>
+      )
+    }
+
+    {
       frontmatter.heroImage && (
         <figure class="border border-border-main dark:border-border-main-dark overflow-hidden">
           <Image
@@ -142,9 +155,13 @@ const {
 
     {frontmatter.toc && <TableOfContents headings={headings} />}
 
-    <div class="prose prose-neutral dark:prose-invert max-w-none prose-headings:font-sans prose-headings:tracking-tight prose-headings:font-semibold prose-a:text-primary dark:prose-a:text-primary-dark prose-code:font-mono">
+    <div class:list={[
+      "prose prose-neutral dark:prose-invert min-w-0 prose-headings:font-sans prose-headings:tracking-tight prose-headings:font-semibold prose-a:text-primary dark:prose-a:text-primary-dark prose-code:font-mono",
+      type === "article" ? "prose-lg w-full max-w-[65ch] self-center wrap-anywhere prose-a:underline-offset-4 prose-img:h-auto prose-img:max-w-full prose-pre:overflow-x-auto" : "max-w-none",
+    ]}>
       <slot />
     </div>
 
+    <slot name="author-note" />
   </article>
 </Layout>

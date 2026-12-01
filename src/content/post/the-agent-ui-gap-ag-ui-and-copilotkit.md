@@ -2,6 +2,7 @@
 title: "Bridging Agents to UI: How AG-UI and CopilotKit Make It Stupidly Easy"
 description: "How AG-UI and CopilotKit bridge the gap between AI agents and user interfaces."
 pubDate: "2026-02-25"
+category: "Applied AI"
 heroImage: "../../assets/images/posts/agent-ui-gap-banner.webp"
 heroImageAlt: "Banner reading 'Agents to UI' over a diagram flowing from an agent state machine through an AG-UI box into an application dashboard with an agentic copilot panel, above logos for mastra, Pydantic AI, Google ADK, LangGraph, crewai and LlamaIndex"
 originalUrl: "https://practicallyagents.com/articles/the-agent-ui-gap-ag-ui-and-copilotkit/"

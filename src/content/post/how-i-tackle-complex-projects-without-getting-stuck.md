@@ -2,6 +2,7 @@
 title: "How I Tackle Complex Projects Without Getting Stuck"
 description: "How I break big projects into subproblems, rank them by difficulty, and attack the hardest first — the routine that keeps me out of analysis paralysis."
 pubDate: "2025-05-10"
+category: "Leadership & Career"
 toc: true
 heroImage: "../../assets/images/posts/how-i-tackle-complex-projects.png"
 --- 

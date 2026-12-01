@@ -1,94 +1,73 @@
 ---
 import menus from "../collections/menu.json";
-import Logo from "../components/logo.astro";
+import Logo from "./logo.astro";
 
-const pathname = Astro.url.pathname;
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const section = pathname.startsWith("/post/")
+	? "/posts"
+	: pathname.startsWith("/podcast/")
+		? "/podcasts"
+		: pathname;
 ---
 
-<nav class="bg-background dark:bg-background-dark border-b border-border-main dark:border-border-main-dark w-full">
-  <div
-    class="flex justify-between items-center w-full px-6 md:px-12 lg:px-24 py-5 md:py-6 max-w-[1200px] mx-auto"
-  >
-    <!-- Left: Logo -->
+<header class="w-full border-b border-border-main dark:border-border-main-dark">
+  <div class="mx-auto flex w-full max-w-[1200px] flex-wrap items-center justify-between gap-x-6 px-6 py-4 md:px-12 lg:px-24">
     <Logo />
-
-    <!-- Right: Nav links & Controls -->
-    <div class="flex items-center gap-6">
-      <nav class="hidden md:flex items-center gap-6 font-label-mono text-label-mono">
-        {
-          menus.map((menu) => {
-            const isActive = pathname === menu.url || pathname.startsWith(`${menu.url}/`);
-            return (
-              <a
-                href={menu.url}
-                class:list={[
-                  "transition-colors duration-100 px-2 py-1",
-                  isActive
-                    ? "bg-primary text-on-primary dark:bg-primary-dark dark:text-on-primary-dark font-label-mono-bold"
-                    : "text-on-surface-variant dark:text-on-surface-variant-dark hover:bg-primary hover:text-on-primary dark:hover:bg-primary-dark dark:hover:text-on-primary-dark",
-                ]}
-                aria-current={isActive ? "page" : undefined}
-              >
-                {menu.name}
-              </a>
-            );
-          })
-        }
-      </nav>
-
-      <!-- Mobile menu button -->
-      <button
-        id="mobileMenuBtn"
-        type="button"
-        class="md:hidden text-primary dark:text-primary-dark font-label-mono text-label-mono border border-border-main dark:border-border-main-dark px-3 py-1 hover:bg-primary hover:text-on-primary dark:hover:bg-primary-dark dark:hover:text-on-primary-dark transition-colors duration-100"
-        aria-label="Toggle menu"
-      >
-        Menu
-      </button>
-    </div>
+    <button
+      id="primary-menu-button"
+      type="button"
+      hidden
+      aria-expanded="false"
+      aria-controls="primary-menu"
+      class="min-h-11 cursor-pointer border border-border-main px-3 font-label-mono dark:border-border-main-dark md:hidden"
+    >
+      Menu
+    </button>
+    <nav
+      id="primary-menu"
+      aria-label="Primary"
+      class="mt-3 flex w-full flex-wrap gap-x-2 font-label-mono md:mt-0 md:w-auto md:flex"
+    >
+      {menus.map(({ name, url }) => (
+        <a
+          href={url}
+          aria-current={pathname === url ? "page" : section === url ? "location" : undefined}
+          class:list={[
+            "inline-flex min-h-11 items-center px-2 hover:underline underline-offset-4",
+            section === url
+              ? "font-label-mono-bold underline"
+              : "text-on-surface-variant dark:text-on-surface-variant-dark",
+          ]}
+        >
+          {name}
+        </a>
+      ))}
+    </nav>
   </div>
-
-  <!-- Mobile menu -->
-  <nav
-    id="mobileMenu"
-    class="md:hidden bg-background dark:bg-background-dark border-t border-border-main dark:border-border-main-dark px-6 md:px-12 font-label-mono text-label-mono overflow-hidden transition-all duration-150 ease-in-out max-h-0 opacity-0 pt-0 pb-0"
-  >
-    {
-      menus.map((menu) => {
-        const isActive = pathname === menu.url || pathname.startsWith(`${menu.url}/`);
-        return (
-          <a
-            href={menu.url}
-            class:list={[
-              "block py-2 my-1 px-2 transition-colors duration-100",
-              isActive
-                ? "bg-primary text-on-primary dark:bg-primary-dark dark:text-on-primary-dark font-label-mono-bold"
-                : "text-on-surface-variant dark:text-on-surface-variant-dark hover:bg-primary hover:text-on-primary dark:hover:bg-primary-dark dark:hover:text-on-primary-dark",
-            ]}
-            aria-current={isActive ? "page" : undefined}
-          >
-            {menu.name}
-          </a>
-        );
-      })
-    }
-  </nav>
-</nav>
+</header>
 
 <script is:inline>
-  document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
-    const menu = document.getElementById('mobileMenu');
-    const btn = document.getElementById('mobileMenuBtn');
-    const isOpen = menu?.classList.contains('max-h-0');
+  const primaryMenu = document.getElementById("primary-menu");
+  const primaryMenuButton = document.getElementById("primary-menu-button");
+  const setMenuOpen = (open) => {
+    primaryMenu.classList.toggle("hidden", !open);
+    primaryMenu.classList.toggle("flex", open);
+    primaryMenuButton.setAttribute("aria-expanded", String(open));
+  };
 
-    if (isOpen) {
-      menu?.classList.remove('max-h-0', 'opacity-0', 'pt-0', 'pb-0');
-      menu?.classList.add('max-h-96', 'opacity-100', 'pt-2', 'pb-4');
-      if (btn) btn.textContent = 'Close';
-    } else {
-      menu?.classList.remove('max-h-96', 'opacity-100', 'pt-2', 'pb-4');
-      menu?.classList.add('max-h-0', 'opacity-0', 'pt-0', 'pb-0');
-      if (btn) btn.textContent = 'Menu';
+  setMenuOpen(false);
+  primaryMenuButton.hidden = false;
+  primaryMenuButton.addEventListener("click", () => {
+    setMenuOpen(primaryMenuButton.getAttribute("aria-expanded") === "false");
+  });
+  primaryMenu.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setMenuOpen(false);
+  });
+  primaryMenu.parentElement.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && primaryMenuButton.getAttribute("aria-expanded") === "true" &&
+        primaryMenuButton.getClientRects().length > 0) {
+      setMenuOpen(false);
+      primaryMenuButton.focus();
     }
   });
 </script>

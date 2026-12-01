@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { writingCategories } from "./lib/writing-categories";
 
 const postCollection = defineCollection({
 	loader: glob({
@@ -38,6 +39,7 @@ const postCollection = defineCollection({
 				 */
 				originalUrl: z.url().optional(),
 				tags: z.array(z.string()).default([]),
+				category: z.enum(writingCategories).optional(),
 				draft: z.boolean().default(false),
 				noindex: z.boolean().default(false),
 				toc: z.boolean().optional(),

@@ -4,37 +4,34 @@ import { SITE } from "../consts";
 
 const isOutbound = (social: (typeof socials)[number]) =>
 	!social.url.startsWith("mailto:") && !social.url.startsWith("/");
+const linkClass =
+	"inline-flex min-h-10 items-center text-text-muted dark:text-text-muted-dark hover:underline underline-offset-4";
 ---
 
 <footer class="bg-background dark:bg-background-dark border-t border-border-main dark:border-border-main-dark w-full mt-auto">
-  <div class="w-full px-6 md:px-12 lg:px-24 py-10 md:py-12 max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-    <div class="flex flex-col gap-2">
-      <span class="font-label-mono-bold text-label-mono-bold text-primary dark:text-primary-dark">
-        Michał Pasierbski
+  <div class="mx-auto flex w-full max-w-[1200px] flex-col items-start justify-between gap-4 px-6 py-8 md:flex-row md:px-12 lg:px-24">
+    <div class="flex max-w-sm flex-col gap-1">
+      <span class="font-label-mono-bold">
+        {SITE.name}
       </span>
-      <span class="font-label-mono text-label-mono text-text-muted dark:text-text-muted-dark">
-        &copy; {new Date().getFullYear()} Michał Pasierbski. {SITE.jobTitle}.
-      </span>
+      <p class="text-sm leading-relaxed text-text-muted dark:text-text-muted-dark">
+        Software engineer, engineering lead and product builder in Zurich.
+      </p>
     </div>
-    <div class="flex flex-wrap items-center gap-6 font-label-mono text-label-mono">
-      <a href="/services" class="text-text-muted dark:text-text-muted-dark hover:underline focus-visible:underline underline-offset-4">Advisory &amp; collaboration</a>
-      <a href="/#contact" class="text-text-muted dark:text-text-muted-dark hover:underline focus-visible:underline underline-offset-4">Contact</a>
-      <a
-        href="/rss.xml"
-        class="text-text-muted dark:text-text-muted-dark hover:underline decoration-1 underline-offset-4 transition-colors hover:text-primary dark:hover:text-primary-dark"
-      >
-        RSS
-      </a>
+    <nav aria-label="Footer" class="flex flex-wrap items-center gap-x-5 font-label-mono md:justify-end">
+      <a href="/services" class={linkClass}>Advisory &amp; collaboration</a>
+      <a href="/#contact" class={linkClass}>Contact</a>
+      <a href="/rss.xml" class={linkClass}>RSS</a>
       {socials.map((social) => (
         <a
           href={social.url}
           target={isOutbound(social) ? "_blank" : undefined}
           rel={isOutbound(social) ? "me noopener noreferrer" : undefined}
-          class="text-text-muted dark:text-text-muted-dark hover:underline decoration-1 underline-offset-4 transition-colors hover:text-primary dark:hover:text-primary-dark"
+          class={linkClass}
         >
           {social.label.replace(" (Twitter)", "")}
         </a>
       ))}
-    </div>
+    </nav>
   </div>
 </footer>

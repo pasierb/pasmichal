@@ -2,6 +2,7 @@
 title: "Cloudflare: Workers KV caveats"
 description: "Two Workers KV limits that bit us in production: no China coverage, and cold-cache reads up to 500ms. What we learned migrating off DynamoDB at EF."
 pubDate: "2019-11-17"
+category: "Engineering"
 toc: true
 heroImage: "../../assets/images/posts/cloudflare-kv.webp"
 ---

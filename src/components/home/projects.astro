@@ -1,18 +1,18 @@
 ---
-import { selectedProjects } from "../../collections/projects";
+import { featuredProjects } from "../../collections/projects";
 import Project from "../project.astro";
 ---
 
 <section id="selected-work" class="flex flex-col gap-6 md:gap-8">
-  <h2 class="font-label-mono-bold uppercase tracking-widest border-b border-border-main dark:border-border-main-dark pb-4">
+  <h2 class="font-headline-lg border-b border-border-main dark:border-border-main-dark pb-4">
     Selected work
   </h2>
   <ul class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-    {selectedProjects.map((project) => (
+    {featuredProjects.map((project) => (
       <li><Project {...project} /></li>
     ))}
   </ul>
   <a href="/projects" class="self-start font-body-md underline underline-offset-4 hover:text-secondary dark:hover:text-secondary-dark">
-    View all projects
+    View all work
   </a>
 </section>

@@ -2,6 +2,7 @@
 title: "Trust and Verify: Every AI Generation Needs a Validation Layer"
 description: "LLMs are confidently wrong. Trust takes years to build and seconds to break — here's why every AI generation at Delta Labs goes through a validation layer."
 pubDate: "2026-08-01"
+category: "Applied AI"
 heroImage: "../../assets/images/posts/trust-and-verify.jpg"
 ---
 

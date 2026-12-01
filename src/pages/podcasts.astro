@@ -1,59 +1,113 @@
 ---
 import { getCollection } from "astro:content";
+import headshot from "../assets/images/michal-portrait.png";
+import { SITE } from "../consts";
 import Layout from "../layouts/main.astro";
-import { formatMonth } from "../lib/date";
+import { formatDate } from "../lib/date";
 
 const appearances = (await getCollection("podcast")).sort(
 	(a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
 );
+
+const topics = [
+	{
+		title: "Beyond the Demo: Running AI Agents in Production",
+		description:
+			"How to validate agent output, trace failures, and use evaluations to compare models and prompts while keeping latency and cost in check.",
+	},
+	{
+		title: "The AI-Native Software Engineer",
+		description:
+			"How I use coding agents to explore a codebase, write and review changes, and verify what ships. The habits that help engineers stay accountable for the result.",
+	},
+	{
+		title: "From Zero to One: Building an AI Startup",
+		description:
+			"What I learned co-founding Notamify, from turning raw aviation notices into usable pilot briefings to getting the first version into users’ hands.",
+	},
+	{
+		title: "Simple Is Hard",
+		description:
+			"How to get clear on the problem, make fewer architectural bets, and choose designs your team can still understand and change a year later.",
+	},
+];
+
+const linkClass =
+	"text-primary dark:text-primary-dark underline underline-offset-4";
+const invitation = `mailto:${SITE.email}?subject=${encodeURIComponent(
+	"Speaking invitation",
+)}`;
 ---
 
 <Layout
-  title="Podcasts & Talks — Michał Pasierbski"
-  description="Conference talks and podcast appearances on AI-assisted coding, big-tech interviews, Laravel, and going from self-taught developer to Google engineer."
+  title="Speaking & Conversations — Michał Pasierbski"
+  description="Invite Michał Pasierbski to speak about AI agents in production, software engineering, and building an AI startup. Find recordings, a speaker bio, and a headshot."
 >
   <div class="w-full max-w-[1200px] mx-auto px-6 md:px-12 lg:px-24 py-12 md:py-20 flex flex-col gap-12 md:gap-16">
-
-    <!-- Page header -->
-    <header class="flex flex-col gap-2">
-      <span class="font-label-mono text-label-mono text-primary dark:text-primary-dark uppercase border border-border-main dark:border-border-main-dark px-2 py-1 self-start inline-block">
-        Podcasts
-      </span>
-      <h1 class="font-headline-xl-mobile md:font-headline-xl text-primary dark:text-primary-dark mt-2">
-        Podcasts &amp; talks.
+    <header class="flex flex-col gap-4">
+      <h1 class="font-headline-xl-mobile md:font-headline-xl text-primary dark:text-primary-dark">
+        Speaking &amp; conversations
       </h1>
-      <p class="font-body-lg text-secondary dark:text-secondary-dark max-w-2xl mt-2">
-        Conversations and conference talks on AI, engineering, and building things.
+      <p class="font-body-lg text-secondary dark:text-secondary-dark max-w-2xl">
+        I enjoy sharing practical lessons from building software and leading engineering teams. I’m interested in what it takes to run AI agents in production, build products from scratch, and keep software simple enough to maintain.
+      </p>
+      <a href={invitation} class="self-start border border-primary dark:border-primary-dark bg-primary dark:bg-primary-dark text-on-primary dark:text-on-primary-dark px-4 py-2 font-body-md transition-colors hover:bg-transparent dark:hover:bg-transparent hover:text-primary dark:hover:text-primary-dark">
+        Invite me to speak
+      </a>
+      <p class="font-body-md text-secondary dark:text-secondary-dark max-w-2xl">
+        Tell me about your audience, the date and format, and what you’d like to cover.
       </p>
     </header>
 
     <section class="flex flex-col gap-6">
-      <div class="border-b border-border-main dark:border-border-main-dark pb-3">
-        <h2 class="font-label-mono-bold text-label-mono-bold uppercase tracking-widest text-primary dark:text-primary-dark">
-          Appearances
-        </h2>
-      </div>
-      <ul class="flex flex-col gap-4 md:gap-5">
-        {appearances.map((appearance) => (
-          <li class="group">
-            <a
-              href={`/podcast/${appearance.id}`}
-              class="flex flex-col md:flex-row md:items-baseline gap-1 md:gap-8"
-            >
-              <time
-                datetime={appearance.data.pubDate.toISOString()}
-                class="font-label-mono text-label-mono text-secondary dark:text-secondary-dark w-32 shrink-0"
-              >
-                {formatMonth(appearance.data.pubDate)}
-              </time>
-              <span class="font-body-lg text-body-lg text-primary dark:text-primary-dark group-hover:underline decoration-1 underline-offset-4">
-                {appearance.data.title}
-              </span>
-            </a>
+      <h2 class="border-b border-border-main pb-3 font-headline-lg dark:border-border-main-dark">
+        Suggested topics
+      </h2>
+      <ul class="grid gap-6 md:grid-cols-2 md:gap-8">
+        {topics.map(({ title, description }) => (
+          <li class="flex flex-col gap-2">
+            <h3 class="font-body-lg text-body-lg font-medium text-primary dark:text-primary-dark">
+              {title}
+            </h3>
+            <p class="font-body-md text-secondary dark:text-secondary-dark">{description}</p>
           </li>
         ))}
       </ul>
     </section>
 
+    <section class="flex flex-col gap-4">
+      <h2 class="border-b border-border-main pb-3 font-headline-lg dark:border-border-main-dark">
+        Speaker bio
+      </h2>
+      <p class="select-text font-body-md text-secondary dark:text-secondary-dark max-w-3xl">
+        Michał Pasierbski is a Staff Software Engineer and Engineering Lead at Delta Labs in Zurich. He leads engineering for Elaiia, where he builds and runs multi-agent workflows in production. He has worked in software engineering since 2009, including roles at Google and AWS. He co-founded Notamify, an AI pre-flight briefing product, and previously served as its CTO. He writes about building AI agents at Practically Agents.
+      </p>
+      <a href={headshot.src} download="michal-pasierbski-headshot.png" class:list={[linkClass, "self-start font-body-md"]}>
+        Download headshot (PNG)
+      </a>
+    </section>
+
+    <section class="flex flex-col gap-6">
+      <h2 class="border-b border-border-main pb-3 font-headline-lg dark:border-border-main-dark">
+        Past appearances
+      </h2>
+      <ul class="flex flex-col gap-6">
+        {appearances.map(({ id, data }) => (
+          <li class="flex flex-col gap-2 max-w-3xl">
+            <p class="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-label-mono text-label-mono text-secondary dark:text-secondary-dark">
+              <span>{data.author}</span>
+              <time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate)}</time>
+            </p>
+            <h3 class="font-body-lg text-body-lg font-medium text-primary dark:text-primary-dark">
+              <a href={`/podcast/${id}`} class="hover:underline underline-offset-4">{data.title}</a>
+            </h3>
+            <p class="font-body-md text-secondary dark:text-secondary-dark">{data.description}</p>
+            <a href={data.link} class:list={[linkClass, "self-start font-body-md"]}>
+              Watch on YouTube<span class="sr-only"> — {data.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   </div>
 </Layout>

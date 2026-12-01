@@ -1,90 +1,121 @@
 ---
 import { getCollection } from "astro:content";
+import WritingEntry from "../components/writing-entry.astro";
 import Layout from "../layouts/main.astro";
-import { formatMonth } from "../lib/date";
+import { getFeaturedPosts } from "../lib/writing";
+import { writingCategories } from "../lib/writing-categories";
 
-const sortedPosts = (
-	await getCollection("post", ({ data }) => !data.draft)
-).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const [posts, featured] = await Promise.all([
+	getCollection("post", ({ data }) => !data.draft),
+	getFeaturedPosts(),
+]);
+posts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 
-function postHref(post: (typeof sortedPosts)[number]) {
-	return post.data.externalUrl ?? `/post/${post.id}`;
+const archiveByYear = new Map<number, typeof posts>();
+for (const post of posts) {
+	const year = post.data.pubDate.getUTCFullYear();
+	const entries = archiveByYear.get(year) ?? [];
+	entries.push(post);
+	archiveByYear.set(year, entries);
 }
-
-function isExternal(post: (typeof sortedPosts)[number]) {
-	return !!post.data.externalUrl;
-}
-
-const postsByYear = sortedPosts.reduce<Record<number, typeof sortedPosts>>(
-	(acc, post) => {
-		const year = post.data.pubDate.getUTCFullYear();
-		acc[year] ??= [];
-		acc[year].push(post);
-		return acc;
-	},
-	{},
-);
-
-const years = Object.keys(postsByYear)
-	.map(Number)
-	.sort((a, b) => b - a);
 ---
 
 <Layout
   title="Writing on AI, Engineering & Products"
   description="Essays on AI agents, software engineering and shipping products, written from 15+ years across startups and big tech. Pragmatic, opinionated, no fluff."
 >
-  <div class="w-full max-w-[1200px] mx-auto px-6 md:px-12 lg:px-24 py-12 md:py-20 flex flex-col gap-12 md:gap-16">
-
-    <!-- Page header -->
-    <header class="flex flex-col gap-2">
-      <span class="font-label-mono text-label-mono text-primary dark:text-primary-dark uppercase border border-border-main dark:border-border-main-dark px-2 py-1 self-start inline-block">
-        Writing
-      </span>
-      <h1 class="font-headline-xl-mobile md:font-headline-xl text-primary dark:text-primary-dark mt-2">
-        Thoughts, in long form.
-      </h1>
-      <p class="font-body-lg text-secondary dark:text-secondary-dark max-w-2xl mt-2">
+  <div class="mx-auto w-full max-w-[1200px] px-6 py-12 md:px-12 md:py-20 lg:px-24">
+    <header>
+      <h1 class="font-headline-xl-mobile md:font-headline-xl">Writing</h1>
+      <p class="mt-4 max-w-2xl font-body-lg text-secondary dark:text-secondary-dark">
         Engineering, AI, building products, and everything in between.
       </p>
     </header>
 
-    {years.map((year) => (
-      <section class="flex flex-col gap-6">
-        <div class="border-b border-border-main dark:border-border-main-dark pb-3">
-          <h2 class="font-label-mono-bold text-label-mono-bold uppercase tracking-widest text-primary dark:text-primary-dark">
-            {year}
-          </h2>
-        </div>
-        <ul class="flex flex-col gap-4 md:gap-5">
-          {postsByYear[year].map((post) => (
-            <li class="group">
-              <a
-                href={postHref(post)}
-                {...(isExternal(post) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                class="flex flex-col md:flex-row md:items-baseline gap-1 md:gap-8"
-              >
-                <time
-                  datetime={post.data.pubDate.toISOString()}
-                  class="font-label-mono text-label-mono text-secondary dark:text-secondary-dark w-32 shrink-0"
-                >
-                  {formatMonth(post.data.pubDate)}
-                </time>
-                <span class="font-body-lg text-body-lg text-primary dark:text-primary-dark group-hover:underline decoration-1 underline-offset-4">
-                  {post.data.title}
-                  {post.data.source && (
-                    <span class="font-label-mono text-[11px] uppercase tracking-wider border border-border dark:border-border-dark px-1.5 py-0.5 text-secondary dark:text-secondary-dark ml-2">
-                      {post.data.source}
-                    </span>
-                  )}
-                  {isExternal(post) && <span class="font-mono text-xs text-muted dark:text-muted-dark ml-1.5 align-middle">↗</span>}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))}
+    <div class="mt-12 grid gap-12 md:mt-16 md:gap-16">
+      {featured.length > 0 && (
+        <section aria-labelledby="featured-writing" class="min-w-0">
+          <h2 id="featured-writing" class="font-headline-lg">Start here</h2>
+          <ol class="mt-4 grid gap-x-8 border-b border-border-main sm:grid-cols-2 dark:border-border-main-dark">
+            {featured.map((post) => (
+              <li class="border-t border-border-main py-4 dark:border-border-main-dark">
+                <WritingEntry post={post} featured />
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
+      <section aria-labelledby="writing-archive" class="min-w-0">
+        <h2 id="writing-archive" class="font-headline-lg">Archive</h2>
+        <div id="writing-filter" hidden class="mt-4">
+          <label for="writing-category" class="block font-label-mono-bold">Filter by category</label>
+          <select
+            id="writing-category"
+            aria-controls="writing-results"
+            class="mt-2 w-full max-w-xs border border-border-main bg-background px-3 py-2 text-primary focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-border-main-dark dark:bg-background-dark dark:text-primary-dark"
+          >
+            <option value="">All</option>
+            {writingCategories.map((category) => <option value={category}>{category}</option>)}
+          </select>
+          <p role="status" class="mt-3 font-label-mono text-secondary dark:text-secondary-dark" data-writing-count></p>
+        </div>
+
+        <div id="writing-results" class="mt-6 space-y-8">
+          {Array.from(archiveByYear, ([year, entries]) => (
+            <section aria-labelledby={`writing-${year}`} data-writing-year>
+              <h3
+                id={`writing-${year}`}
+                class="border-b border-border-main pb-2 font-label-mono-bold tracking-widest dark:border-border-main-dark"
+              >
+                {year}
+              </h3>
+              <ul class="space-y-4 pt-4">
+                {entries.map((post) => (
+                  <li data-writing-category={post.data.category ?? ""}>
+                    <WritingEntry post={post} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </section>
+    </div>
   </div>
 </Layout>
+
+<script>
+	const filter = document.querySelector<HTMLElement>("#writing-filter");
+	const select = document.querySelector<HTMLSelectElement>("#writing-category");
+	const status = document.querySelector<HTMLElement>("[data-writing-count]");
+	const years = Array.from(
+		document.querySelectorAll<HTMLElement>("[data-writing-year]"),
+		(section) => ({
+			section,
+			posts: section.querySelectorAll<HTMLElement>("[data-writing-category]"),
+		}),
+	);
+
+	if (filter && select && status) {
+		const updateArchive = () => {
+			let total = 0;
+			for (const { section, posts } of years) {
+				let matches = 0;
+				for (const post of posts) {
+					post.hidden =
+						select.value !== "" && post.dataset.writingCategory !== select.value;
+					if (!post.hidden) matches++;
+				}
+				section.hidden = matches === 0;
+				total += matches;
+			}
+			status.textContent =
+				total === 0 ? "No articles in this category." : `${total} ${total === 1 ? "article" : "articles"}`;
+		};
+
+		select.addEventListener("change", updateArchive);
+		updateArchive();
+		filter.hidden = false;
+	}
+</script>

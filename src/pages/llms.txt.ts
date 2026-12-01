@@ -40,9 +40,13 @@ const PAGES: Array<[path: string, name: string, notes: string]> = [
 		"Technical advisory & collaboration",
 		"Production AI architecture, agentic systems, software reliability and engineering strategy",
 	],
-	["/posts", "Posts", "Full writing archive, grouped by year"],
-	["/podcasts", "Podcasts", "Podcast and conference appearances"],
-	["/projects", "Projects", "Products built and shipped"],
+	["/posts", "Writing", "Featured articles and writing archive"],
+	["/podcasts", "Speaking", "Talks, interviews, podcasts and speaking topics"],
+	[
+		"/projects",
+		"Work",
+		"Selected professional work, independent projects and archive",
+	],
 ];
 
 export async function GET() {
@@ -94,8 +98,8 @@ export async function GET() {
 		"## Projects",
 		projects
 			.map((project) =>
-				link(project.name, project.url, [
-					project.status,
+				link(project.name, project.url ?? canonicalFor("/projects"), [
+					project.status ?? "",
 					clampDescription(project.description, 200),
 				]),
 			)

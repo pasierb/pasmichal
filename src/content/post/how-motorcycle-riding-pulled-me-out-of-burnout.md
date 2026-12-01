@@ -2,6 +2,7 @@
 title: "How Motorcycle Riding Pulled Me Out of Burnout"
 description: "Motorcycle riding is the ultimate digital detox. Read how the physical demands and screen-free freedom of riding can help you beat burnout and stay present."
 pubDate: "2026-05-08"
+category: "Personal"
 heroImage: "../../assets/images/posts/my_yamaha.jpg"
 heroImageAlt: "My Yamaha parked on a Swiss mountain pass"
 ---

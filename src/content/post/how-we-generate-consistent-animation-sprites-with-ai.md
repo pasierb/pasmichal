@@ -2,6 +2,7 @@
 title: "How We Generate Consistent Animation Sprites with AI"
 description: "How a father-son game dev team uses AI with an anchor image workflow to generate consistent character animation sprites."
 pubDate: "2025-12-30"
+category: "Applied AI"
 heroImage: "../../assets/images/posts/ai-animation-sprites-hero.webp"
 heroImageAlt: "Illustration of a cartoon pigeon in a leather flying helmet soaring over a neon circuit-board landscape, captioned 'AI Animation' and 'Nano Banana', with bananas streaking past"
 originalUrl: "https://srjrgames.com/blog/how-we-generate-consistent-animation-sprites-with-ai/"
