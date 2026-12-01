@@ -69,6 +69,13 @@ Content schema is defined in `src/content.config.js` using Zod validation.
   by `render()`
 - SEO-friendly with proper meta tags
 
+## Herdr
+
+The primary agent environment is the standalone Herdr app (`herdr-app`), with
+`hc` for terminal and agent control. The `herdr` CLI belongs to the separate
+TUI. Before using Herdr, run `hc --skill` to read the current skill for the
+installed CLI.
+
 ## Work Tracking
 
 The project's Fizzy board is configured in `.fizzy.yaml`. For Fizzy tasks, use the
