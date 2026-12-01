@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import JsonLd from "../../components/json-ld.astro";
 import Mermaid from "../../components/mermaid.astro";
+import { SITE } from "../../consts";
 import Layout from "../../layouts/post.astro";
 import { deriveOgImage } from "../../lib/og";
 import { blogPosting, breadcrumbs, graph } from "../../lib/schema";
@@ -55,4 +56,14 @@ const og = await deriveOgImage(entry.data.heroImage);
 	</Fragment>
 	<Content />
 	<Mermaid />
+	<aside slot="author-note" aria-labelledby="article-author" class="mx-auto w-full max-w-prose border-t border-border-main pt-6 dark:border-border-main-dark">
+		<h2 id="article-author" class="text-lg font-semibold">{SITE.name}</h2>
+		<p class="mt-2 text-secondary dark:text-secondary-dark">
+			I’m a software engineer and engineering lead based in Zurich. I build AI products and write about what I learn along the way.
+		</p>
+		<ul role="list" class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+			<li><a class="underline underline-offset-4" href="/about">About me</a></li>
+			<li><a class="underline underline-offset-4" href="/projects">See my work</a></li>
+		</ul>
+	</aside>
 </Layout>

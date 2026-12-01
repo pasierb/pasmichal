@@ -1,100 +1,112 @@
 [
 	{
 		"name": "Elaiia",
-		"category": "Applied AI & Engineering Leadership",
-		"role": "Staff Software Engineer / Engineering Lead",
-		"description": "Building production multi-agent simulation systems for AI-powered market research, with a focus on orchestration, validation, evaluation, observability and reliability.",
+		"group": "professional",
+		"category": "Delta Labs",
+		"role": "Staff Software Engineer & Engineering Lead",
+		"dates": "2026–present",
+		"description": "Elaiia lets market researchers run studies with simulated customers and ask follow-up questions before making decisions. I lead its engineering and built the multi-agent simulation pipelines, report validation, tracing, and tools for comparing models and prompts.",
 		"image": "elaiia-banner.jpg",
 		"url": "https://elaiia.ai",
 		"status": "active",
 		"techStack": ["LangChain", "LangGraph", "Next.js", "FastAPI"],
-		"featured": true
+		"featuredOrder": 1
 	},
 	{
 		"name": "Notamify",
-		"category": "Entrepreneurship & Applied AI",
+		"group": "professional",
+		"category": "Aviation startup",
 		"role": "Co-founder & former CTO",
-		"description": "Co-founded and built an AI-powered aviation product that transforms complex NOTAM notices into structured, readable pre-flight briefings. I stepped down in 2024.",
+		"dates": "2023–2024",
+		"description": "Pilots need to sift through dense aviation notices before a flight. I co-founded Notamify and built the backend that turns raw notices into readable pre-flight briefings. I stepped down as CTO in 2024.",
 		"image": "notamify.png",
 		"url": "https://notamify.com",
-		"status": "stepped down",
-		"techStack": [
-			"Python",
-			"PostgreSQL",
-			"GCP",
-			"Docker",
-			"quart",
-			"OpenAI LLM"
-		],
-		"featured": true
+		"status": "active",
+		"techStack": ["Python", "FastAPI", "PostgreSQL", "GCP", "Docker", "OpenAI"],
+		"featuredOrder": 2
+	},
+	{
+		"name": "Google Business Manager",
+		"group": "professional",
+		"category": "Google",
+		"role": "Software Engineer",
+		"description": "Business Manager gives merchants one place to connect apps and control who can access them. I led the design and implementation of sign-in and access management for the hub, which launched to more than 300,000 monthly active users."
+	},
+	{
+		"name": "EF platform architecture",
+		"group": "professional",
+		"category": "EF Education First",
+		"role": "Lead Software Engineer & Platform Team Lead",
+		"dates": "2019–2020",
+		"description": "I designed the move of EF’s product page traffic to Cloudflare Workers and worked with Cloudflare on the migration, which covered about 13 million requests a day. I also led the four-person platform team that automated builds and deployments for internal teams.",
+		"techStack": ["Cloudflare Workers", "TypeScript", "Go", "Terraform"]
 	},
 	{
 		"name": "heft",
-		"category": "Open Source & Developer Tooling",
-		"description": "One task, one worktree, one coding agent. An open-source tool for simplifying agentic development workflows.",
+		"category": "Open source developer tooling",
+		"description": "I built heft to start a second coding task without disturbing the first. One command gives the task its own Git worktree and opens a Herdr workspace for its coding agent.",
 		"image": "heft-concept.jpg",
+		"imageAlt": "Separate flocks graze across the same hills, illustrating how heft keeps coding tasks apart.",
 		"url": "https://github.com/pasierb/heft",
 		"articlePath": "/post/one-task-one-worktree-one-agent-why-i-built-heft",
 		"status": "active",
 		"techStack": ["Go", "Git worktrees", "Herdr"],
-		"featured": true
+		"featuredOrder": 3
 	},
 	{
 		"name": "Practically Agents",
-		"category": "Applied AI & Technical Writing",
-		"description": "An independent initiative exploring practical approaches to AI agents, orchestration, evaluation and reliable AI engineering.",
+		"category": "Independent technical writing",
+		"role": "Founder & technical author",
+		"dates": "2025–present",
+		"description": "I publish hands-on experiments for engineers building AI agents, covering how to coordinate agents, validate their output, and evaluate how well they work.",
 		"image": "practicallyagents.webp",
 		"url": "https://practicallyagents.com",
 		"status": "active",
 		"techStack": ["Astro", "Netlify"],
-		"featured": true
+		"featuredOrder": 4
 	},
 	{
 		"name": "Sr. Jr. Games",
-		"description": "A father-son game studio crafting fun games and sharing practical resources and tutorials on developing games with kids.",
+		"description": "My son and I make games and share what we learn about developing games with kids.",
 		"image": "srjrgames.png",
+		"imageAlt": "Sr. Jr. Games homepage with links to the studio’s games and blog.",
 		"url": "https://srjrgames.com/",
-		"status": "active",
-		"techStack": ["Astro", "Unity", "C#"],
-		"featured": true
+		"techStack": ["Astro", "Unity", "C#"]
 	},
 	{
 		"name": "Purposely",
+		"group": "archive",
 		"description": "A browser extension that helps you focus on your goals.",
 		"image": "purposely.webp",
-		"url": "https://github.com/pasierb/purposely-browser-extension",
+		"url": "https://chromewebstore.google.com/detail/purposely/facckbkggkelmjcbilhoemegpcnnaake",
 		"status": "discontinued",
-		"techStack": ["Laravel", "TailwindCSS", "PHP", "TypeScript", "Plasmo"],
-		"featured": true
+		"techStack": ["Laravel", "TailwindCSS", "PHP", "TypeScript", "Plasmo"]
 	},
 	{
 		"name": "Glow & Flow",
-		"description": "My wife's beauty salon website.",
+		"role": "Website development",
+		"description": "I built the website for Glow & Flow, my wife’s beauty salon, and support the business through my work on the site.",
 		"image": "glownflow.webp",
+		"imageAlt": "Glow & Flow homepage with a link to book a salon appointment.",
 		"url": "https://glownflow.ch/",
-		"status": "active",
-		"techStack": ["Laravel", "TailwindCSS", "PHP", "TypeScript", "SQLite"],
-		"featured": true
+		"techStack": ["Laravel", "TailwindCSS", "PHP", "TypeScript", "SQLite"]
 	},
 	{
 		"name": "pyaixm",
 		"description": "Python bindings for AIXM (Aeronautical Information Exchange Model), enabling parsing and working with AIXM 5.1 XML messages for aviation data like airports, airspaces, runways, and waypoints.",
-		"image": "pyaixm.png",
 		"url": "https://github.com/skymerse/pyaixm",
-		"status": "active",
 		"techStack": ["Python", "xsdata"]
 	},
 	{
 		"name": "On Marketing Assets Gen",
 		"description": "A prototype Instagram post generator for the On brand, built with Google ADK. Chains two agents — an ideation agent that reads mood boards and product catalogs, and an assets generator that produces image variations using Gemini.",
-		"image": "on-marketing-assets-gen.png",
 		"url": "https://github.com/practicallyagents/on-marketing-assets-gen",
-		"status": "active",
 		"techStack": ["Python", "Google ADK", "Gemini"]
 	},
 	{
 		"name": "Launch Soon",
-		"description": "Waitlist generator that generates waitlists that look like pages, not forms.",
+		"group": "archive",
+		"description": "A tool for publishing standalone waitlist pages for a product launch.",
 		"image": "launchsoon.avif",
 		"url": "https://github.com/pasierb/waitlist-app",
 		"status": "discontinued",
@@ -102,40 +114,35 @@
 	},
 	{
 		"name": "wdio-aws-device-farm-service",
+		"group": "archive",
+		"category": "AWS Labs open source",
+		"dates": "First published 2021",
 		"description": "AWS Device Farm service for WebdriverIO that enables desktop browser testing on AWS infrastructure.",
-		"image": "wdio-aws-device-farm-service.png",
 		"url": "https://github.com/awslabs/wdio-aws-device-farm-service",
-		"status": "active",
 		"techStack": ["TypeScript", "WebdriverIO", "AWS Device Farm", "Vite"]
 	},
 	{
 		"name": "Pigeon Revenge",
 		"description": "A fun infinite runner game where you play as a pigeon taking revenge on pedestrians. A father-and-son game dev project.",
-		"image": "pigeon-revenge.png",
 		"url": "https://srjrgames.com/projects/pigeon-revenge/",
-		"status": "active",
 		"techStack": ["Unity", "C#"]
 	},
 	{
 		"name": "FamilyKit",
 		"description": "A Flutter app for organizing family life — calendar, notes, and chores management in one place.",
-		"image": "familyboard.png",
 		"url": "https://familykit.app/",
-		"status": "active",
 		"techStack": ["Flutter", "Dart", "Firebase"]
 	},
 	{
 		"name": "Sauna Tracker",
 		"description": "A Fitbit smartwatch app for tracking hot and cold exposure sessions to optimize sauna and cold therapy routines.",
-		"image": "sauna-tracker.png",
 		"url": "https://gallery.fitbit.com/details/d757a093-bec5-4ae8-8abc-5f9f4cc77971",
-		"status": "active",
 		"techStack": ["TypeScript", "Fitbit SDK"]
 	},
 	{
 		"name": "SiteShooter",
+		"group": "archive",
 		"description": "A web application for capturing website screenshots, powered by serverless infrastructure.",
-		"image": "siteshooter.png",
 		"url": "https://github.com/pasierb/siteshooter",
 		"status": "discontinued",
 		"techStack": [
@@ -150,16 +157,16 @@
 	},
 	{
 		"name": "Stencilbot",
+		"group": "archive",
 		"description": "A tool for automating social media preview image generation — Twitter cards, OG images, YouTube thumbnails, and blog headers from templates.",
-		"image": "stencilbot.png",
 		"url": "https://github.com/pasierb/stencilbot",
 		"status": "discontinued",
 		"techStack": ["TypeScript", "Node.js", "Lerna"]
 	},
 	{
 		"name": "vue-forminator",
+		"group": "archive",
 		"description": "Schema-based form fields factory for Vue.js that generates form components from JSON schemas with support for Bootstrap and Bulma.",
-		"image": "vue-forminator.png",
 		"url": "https://github.com/pasierb/vue-forminator",
 		"status": "discontinued",
 		"techStack": ["Vue.js", "JavaScript"]

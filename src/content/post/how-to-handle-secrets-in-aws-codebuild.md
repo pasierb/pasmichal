@@ -2,6 +2,7 @@
 title: "🔑 How to handle secrets in AWS Codebuild"
 description: "A guide to securely managing secrets in AWS CodeBuild pipelines."
 pubDate: "2020-07-05"
+category: "Engineering"
 heroImage: "../../assets/images/posts/aws-codebuild-secrets.png"
 heroImageAlt: "Title card reading 'How to handle secrets in AWS Codebuild' over a pattern of AWS cube icons"
 originalUrl: "https://pasmichal.medium.com/how-to-handle-secrets-in-aws-codebuild-6e1b96013712"

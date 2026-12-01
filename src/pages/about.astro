@@ -2,10 +2,13 @@
 import { Image } from "astro:assets";
 import famPhoto from "../assets/images/fam.webp";
 import profilePic from "../assets/images/michal-portrait.png";
-import experiences from "../collections/experiences.json";
+import socials from "../collections/socials.json";
 import JsonLd from "../components/json-ld.astro";
 import Layout from "../layouts/main.astro";
 import { graph, person, profilePage } from "../lib/schema";
+
+const linkClass =
+	"text-primary dark:text-primary-dark underline underline-offset-4";
 ---
 
 <Layout
@@ -18,138 +21,89 @@ import { graph, person, profilePage } from "../lib/schema";
   </Fragment>
 
   <div class="w-full max-w-[1200px] mx-auto px-6 md:px-12 lg:px-24 py-12 md:py-20 flex flex-col gap-12 md:gap-16">
-
-    <!-- Page header -->
     <header class="flex flex-col gap-2">
-      <span class="font-label-mono text-label-mono text-primary dark:text-primary-dark uppercase border border-border-main dark:border-border-main-dark px-2 py-1 self-start inline-block">
-        About
-      </span>
-      <h1 class="font-headline-xl-mobile md:font-headline-xl text-primary dark:text-primary-dark mt-2">
-        Hi, I'm Michał.
+      <h1 class="font-headline-xl-mobile md:font-headline-xl text-primary dark:text-primary-dark">
+        Hi, I’m Michał.
       </h1>
       <p class="font-body-lg text-secondary dark:text-secondary-dark max-w-3xl mt-2">
-        I’ve built software at startups, scale-ups, Google and AWS since 2009. Today I lead engineering at Delta Labs in Zurich and still write code with the team.
+        I’ve built software at startups, scale-ups, Google and AWS since 2009. Today I’m a Staff Software Engineer and Engineering Lead at Delta Labs in Zurich, where I still write code with the team.
       </p>
     </header>
 
-    <!-- Family photo -->
-    <figure class="border border-border-main dark:border-border-main-dark overflow-hidden">
-      <Image
-        src={famPhoto}
-        alt="Michał Pasierbski with his family"
-        layout="constrained"
-        width={1008}
-        widths={[672, 1008, 1344]}
-        sizes="(min-width: 1200px) 1008px, 100vw"
-        format="webp"
-        quality={85}
-        priority
-        class="w-full h-auto object-cover filter contrast-[1.05]"
-      />
-    </figure>
-
-    <!-- Short bio -->
-    <section class="flex flex-col gap-6">
-      <div class="border-b border-border-main dark:border-border-main-dark pb-3">
-        <h2 class="font-label-mono-bold text-label-mono-bold uppercase tracking-widest text-primary dark:text-primary-dark">
-          Short bio
-        </h2>
-      </div>
+    <section class="flex flex-col gap-4">
+      <h2 class="border-b border-border-main pb-3 font-headline-lg dark:border-border-main-dark">
+        How I got here
+      </h2>
       <div class="flex flex-col gap-4 font-body-md text-secondary dark:text-secondary-dark max-w-3xl">
         <p>
-          I'm passionate about solving real problems in elegant ways. Over the years, I've learned that simple is hard — it takes experience and discipline to resist complexity and find the straightforward solution. I believe the best approach is often to solve problems without writing code at all, since every line brings maintenance burden and potential for bugs. My focus is on pragmatic solutions that deliver value while remaining maintainable for the long term.
+          I studied archaeology in Wrocław before teaching myself to build software. I started with web apps and services, then joined IS Engineering as its first engineer and built a distributed tracking and analytics system for glass factories. At EF Education First, I led a platform team and designed the migration of product-page traffic to Cloudflare Workers.
         </p>
         <p>
-          Leading a team hasn't taken me out of the codebase. I set the technical direction and I'm accountable for what we deliver, but I'm also in the pull requests, shipping features alongside the people I lead. I think that's the only way to lead credibly — you can't ask a team to resist complexity if you're not the one living with the consequences.
+          I worked on testing tools for the AWS Console in Berlin, then on tools for merchants at Google in Zurich. While at Google, I co-founded Notamify, which turns aviation notices into readable pre-flight briefings. I helped build and ship the product and stepped down as CTO in 2024.
+        </p>
+        <p>
+          I’ve written about <a href="/post/how-i-got-to-google-as-a-self-taught-software-engineer" class={linkClass}>getting to Google as a self-taught engineer</a>. My <a href="/resume" class={linkClass}>CV</a> has the full timeline.
         </p>
       </div>
     </section>
 
-    <!-- Experience -->
-    <section class="flex flex-col gap-6">
-      <div class="border-b border-border-main dark:border-border-main-dark pb-3">
-        <h2 class="font-label-mono-bold text-label-mono-bold uppercase tracking-widest text-primary dark:text-primary-dark">
-          Experience
-        </h2>
-      </div>
-      <ol class="flex flex-col gap-10">
-        {experiences.map((experience) => (
-          <li class="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-8">
-            <span class="font-label-mono text-label-mono text-secondary dark:text-secondary-dark w-40 shrink-0">
-              {experience.dates}
-            </span>
-            <div class="flex flex-col gap-1 flex-grow max-w-3xl">
-              <h3 class="font-body-lg text-lg font-medium text-primary dark:text-primary-dark">
-                {experience.role} <span class="text-secondary dark:text-secondary-dark font-normal">· {experience.company}</span>
-              </h3>
-              {Array.isArray(experience.description) ? (
-                <ul class="mt-2 space-y-1.5 font-body-md text-secondary dark:text-secondary-dark list-disc pl-5">
-                  {experience.description.map((item) => {
-                    const colonIdx = item.indexOf(":");
-                    const hasPrefix = colonIdx > 0 && colonIdx < 40;
-                    return (
-                      <li class="leading-relaxed">
-                        {hasPrefix ? (
-                          <>
-                            <strong class="font-medium text-primary dark:text-primary-dark">
-                              {item.slice(0, colonIdx + 1)}
-                            </strong>
-                            {item.slice(colonIdx + 1)}
-                          </>
-                        ) : (
-                          item
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              ) : (
-                <p class="font-body-md text-secondary dark:text-secondary-dark mt-2">
-                  {experience.description}
-                </p>
-              )}
-            </div>
-          </li>
-        ))}
-      </ol>
+    <section class="flex flex-col gap-4">
+      <h2 class="border-b border-border-main pb-3 font-headline-lg dark:border-border-main-dark">
+        Applied AI in production
+      </h2>
+      <p class="font-body-md text-secondary dark:text-secondary-dark max-w-3xl">
+        At Delta Labs I lead engineering for Elaiia, where customers run studies with simulated respondents. I build multi-agent workflows and the validation, tracing, evaluations and cost controls that keep them useful in production. I share lessons on building AI systems at <a href="https://practicallyagents.com" class={linkClass}>Practically Agents</a>, including <a href="/post/trust-and-verify-ai-validation-layer" class={linkClass}>how we validate AI-generated output</a>.
+      </p>
     </section>
 
-    <!-- Elsewhere -->
-    <section class="flex flex-col gap-6">
-      <div class="border-b border-border-main dark:border-border-main-dark pb-3">
-        <h2 class="font-label-mono-bold text-label-mono-bold uppercase tracking-widest text-primary dark:text-primary-dark">
-          Elsewhere
-        </h2>
+    <section class="flex flex-col gap-4">
+      <h2 class="border-b border-border-main pb-3 font-headline-lg dark:border-border-main-dark">
+        Simple is hard
+      </h2>
+      <div class="flex flex-col gap-4 font-body-md text-secondary dark:text-secondary-dark max-w-3xl">
+        <p>
+          I start by understanding the problem and what a good outcome looks like for the people using the software. Simple is hard. It takes experience and discipline to resist complexity and find the straightforward solution. Sometimes the best way to solve a problem is without writing code at all. Every line adds something the team has to maintain.
+        </p>
+        <p>
+          Leading a team hasn’t taken me out of the codebase. I set the technical direction, I’m accountable for what we deliver, and I’m in the pull requests, shipping features alongside the people I lead. I bring the same discipline to AI. I want to know how we’ll test the output, see what went wrong, and tell whether a change made the product better.
+        </p>
       </div>
-      <ul class="flex flex-col gap-3 font-body-md text-body-md">
-        <li>
-          <a
-            href="https://x.com/pasmichal_"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hover:bg-primary hover:text-on-primary dark:hover:bg-primary-dark dark:hover:text-on-primary-dark transition-colors px-2 py-1 -ml-2 inline-block border border-transparent hover:border-border-main dark:hover:border-border-main-dark text-primary dark:text-primary-dark"
-          >
-            Follow me on Twitter <span class="font-mono text-xs ml-1 align-middle">↗</span>
-          </a>
-        </li>
-        <li>
-          <a
-            href="mailto:mpasierbski@gmail.com"
-            class="hover:bg-primary hover:text-on-primary dark:hover:bg-primary-dark dark:hover:text-on-primary-dark transition-colors px-2 py-1 -ml-2 inline-block border border-transparent hover:border-border-main dark:hover:border-border-main-dark text-primary dark:text-primary-dark"
-          >
-            Send me an email
-          </a>
-        </li>
-        <li>
-          <a
-            href="/resume"
-            class="hover:bg-primary hover:text-on-primary dark:hover:bg-primary-dark dark:hover:text-on-primary-dark transition-colors px-2 py-1 -ml-2 inline-block border border-transparent hover:border-border-main dark:hover:border-border-main-dark text-primary dark:text-primary-dark"
-          >
-            View my CV / Résumé <span class="font-mono text-xs ml-1 align-middle">→</span>
-          </a>
-        </li>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="border-b border-border-main pb-3 font-headline-lg dark:border-border-main-dark">
+        Outside work
+      </h2>
+      <p class="font-body-md text-secondary dark:text-secondary-dark max-w-3xl">
+        I’m a dad. My son and I build games together at <a href="https://srjrgames.com/" class={linkClass}>Sr. Jr. Games</a>. I also <a href="/post/how-motorcycle-riding-pulled-me-out-of-burnout" class={linkClass}>ride motorcycles</a> and keep a few <a href="/projects" class={linkClass}>independent projects</a> going. I like following my curiosity and building something small enough to see where it takes me.
+      </p>
+
+      <figure class="border border-border-main dark:border-border-main-dark overflow-hidden">
+        <Image
+          src={famPhoto}
+          alt="Michał Pasierbski with his family"
+          layout="constrained"
+          width={1008}
+          widths={[672, 1008, 1344]}
+          sizes="(min-width: 1200px) 1008px, 100vw"
+          format="webp"
+          quality={85}
+          class="w-full h-auto object-cover filter contrast-[1.05]"
+        />
+      </figure>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="border-b border-border-main pb-3 font-headline-lg dark:border-border-main-dark">
+        Work and contact
+      </h2>
+      <ul class="flex flex-wrap gap-x-6 gap-y-3 font-body-md text-body-md">
+        <li><a href="/projects" class={linkClass}>Selected work</a></li>
+        <li><a href="/podcasts" class={linkClass}>Speaking</a></li>
+        {socials.map(({ label, url }) => (
+          <li><a href={url} class={linkClass}>{label}</a></li>
+        ))}
       </ul>
     </section>
-
   </div>
 </Layout>

@@ -2,6 +2,7 @@
 title: "One task, one worktree, one agent: why I built heft"
 description: "Heft gives each coding task its own worktree and agent with one command. Herdr, my daily driver for agentic AI work, provides the terminal infrastructure."
 pubDate: "2026-09-10"
+category: "Engineering"
 heroImage: "../../assets/images/projects/heft-concept.jpg"
 heroImageAlt: "Heft concept artwork: separate flocks of sheep grazing across shared hills."
 tags: ["AI", "Developer tools", "Git", "Open source"]

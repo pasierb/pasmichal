@@ -3,6 +3,7 @@ title: "How to Pass Data from a Function Tool to State in ADK (Agent Development
 seoTitle: "ADK: Pass Function Tool Data into Session State"
 description: "Add a tool_context argument to your ADK tool function and Google's Agent Development Kit injects ToolContext, giving you direct access to session state."
 pubDate: "2025-04-21"
+category: "Applied AI"
 heroImage: "../../assets/images/posts/adk-function-to-state.webp"
 ---
 

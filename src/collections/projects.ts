@@ -16,15 +16,20 @@ const imagesByName = new Map<string, ImageMetadata>(
 
 const projectSchema = z.object({
 	name: z.string(),
+	group: z
+		.enum(["professional", "independent", "archive"])
+		.default("independent"),
 	category: z.string().optional(),
 	role: z.string().optional(),
+	dates: z.string().optional(),
 	description: z.string(),
-	image: z.string(),
-	url: z.url(),
+	image: z.string().optional(),
+	imageAlt: z.string().optional(),
+	url: z.url().optional(),
 	articlePath: z.string().startsWith("/post/").optional(),
-	status: z.enum(["active", "stepped down", "discontinued"]),
-	techStack: z.array(z.string()),
-	featured: z.boolean().optional().default(false),
+	status: z.enum(["active", "discontinued"]).optional(),
+	techStack: z.array(z.string()).default([]),
+	featuredOrder: z.number().int().nonnegative().default(0),
 });
 
 const rawProjects = z.array(projectSchema).parse(data);
@@ -35,8 +40,9 @@ export type Project = z.infer<typeof projectSchema> & {
 
 export const projects: Project[] = rawProjects.map((p) => ({
 	...p,
-	imageAsset: imagesByName.get(p.image) ?? null,
+	imageAsset: p.image ? imagesByName.get(p.image) ?? null : null,
 }));
 
-export const featuredProjects = projects.filter((p) => p.featured);
-export const selectedProjects = featuredProjects.filter((p) => p.category);
+export const featuredProjects = projects
+	.filter((project) => project.featuredOrder > 0)
+	.sort((a, b) => a.featuredOrder - b.featuredOrder);

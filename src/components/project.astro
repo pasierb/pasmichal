@@ -2,28 +2,37 @@
 import { Picture } from "astro:assets";
 import type { Project } from "../collections/projects";
 
-type Props = Project;
+type Props = Project & { compact?: boolean };
 
 const {
 	name,
 	category,
 	role,
+	dates,
 	description,
 	url,
 	articlePath,
 	imageAsset,
+	imageAlt,
 	status,
 	techStack,
+	compact = false,
 } = Astro.props;
+
+const classification = [category, status].filter(Boolean).join(" · ");
+const contribution = [role, dates].filter(Boolean).join(" · ");
 ---
 
-<article class="h-full flex flex-col border border-border-main dark:border-border-main-dark p-6">
+<article class:list={[
+  "h-full flex flex-col",
+  compact ? "py-3" : "border border-border-main dark:border-border-main-dark p-6",
+]}>
   <div class="flex flex-1 flex-col">
-    {imageAsset && (
+    {!compact && imageAsset && (
       <div class="border border-border-main dark:border-border-main-dark bg-surface-container-low dark:bg-surface-container-low-dark overflow-hidden aspect-[16/10] mb-5">
         <Picture
           src={imageAsset}
-          alt={name}
+          alt={imageAlt ?? ""}
           widths={[320, 480, 640, 960]}
           sizes="(min-width: 1200px) 480px, (min-width: 768px) 45vw, 100vw"
           formats={["avif", "webp"]}
@@ -34,19 +43,24 @@ const {
         />
       </div>
     )}
-    {category && (
+    {classification && (
       <p class="font-label-mono text-xs uppercase tracking-wider text-secondary dark:text-secondary-dark">
-        {category}
+        {classification}
       </p>
     )}
-    <h3 class="font-headline-lg text-2xl text-primary dark:text-primary-dark">
-      <a href={url} target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">
-        {name} <span aria-hidden="true" class="font-mono text-base text-muted dark:text-muted-dark">↗</span>
-      </a>
+    <h3 class:list={[
+      "text-primary dark:text-primary-dark break-words",
+      compact ? "font-body-lg font-semibold" : "font-headline-lg text-2xl",
+    ]}>
+      {url ? (
+        <a href={url} target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">
+          {name} <span aria-hidden="true" class="font-mono text-base text-muted dark:text-muted-dark">↗</span>
+        </a>
+      ) : name}
     </h3>
-    {(role || status !== "active") && (
-      <p class="font-body-md font-semibold text-primary dark:text-primary-dark">
-        {role ?? status}
+    {contribution && (
+      <p class="font-body-md text-secondary dark:text-secondary-dark">
+        {contribution}
       </p>
     )}
     <p class="font-body-md text-secondary dark:text-secondary-dark mt-2">
@@ -54,11 +68,11 @@ const {
     </p>
     {articlePath && (
       <a href={articlePath} class="self-start font-body-md underline underline-offset-4 mt-3">
-        Why I built heft
+        Read the {name} write-up
       </a>
     )}
   </div>
-  {techStack.length > 0 && (
+  {!compact && techStack.length > 0 && (
     <div class="font-label-mono text-xs text-muted dark:text-muted-dark uppercase tracking-wider mt-5 pt-3 border-t border-border dark:border-border-dark">
       {techStack.join(" · ")}
     </div>

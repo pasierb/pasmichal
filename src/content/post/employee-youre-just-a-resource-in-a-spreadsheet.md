@@ -2,6 +2,7 @@
 title: "Employee, You're Just a Resource in a Spreadsheet"
 description: "My LinkedIn feed is a graveyard of corporate loyalty. After 15 years, here's how I stopped taking layoffs personally — and stopped being a hostage to a job."
 pubDate: "2026-05-14"
+category: "Leadership & Career"
 heroImage: "../../assets/images/posts/layoffs-q1-2026.jpeg"
 ---
 

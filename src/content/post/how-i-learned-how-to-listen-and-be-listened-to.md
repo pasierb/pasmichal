@@ -2,6 +2,7 @@
 title: "How I learned how to listen and be listened to"
 description: "A retrospective note of mine landed as \"aggressive\" — which sent me looking for better communication habits, and changed how I listen."
 pubDate: "2021-01-10"
+category: "Leadership & Career"
 originalUrl: "https://pasmichal.medium.com/how-i-learned-how-to-listen-and-be-listened-to-110944e8e56b"
 source: "Medium"
 tags: ["soft-skills", "communication", "leadership"]

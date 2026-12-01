@@ -1,80 +1,44 @@
 ---
-import { featuredProjects, projects } from "../collections/projects";
+import { projects } from "../collections/projects";
 import Project from "../components/project.astro";
 import Layout from "../layouts/main.astro";
 
-const otherProjects = projects.filter((p) => !p.featured);
+const groups = [
+	{ id: "professional", title: "Selected professional work" },
+	{ id: "independent", title: "Independent projects" },
+	{ id: "archive", title: "Project archive" },
+] as const;
 ---
 
 <Layout
-  title="Projects — Startups, Side Projects & Open Source"
-  description="Things I've built: SaaS startups, AI tools, family game-dev experiments and open source. Some I'm still working on, some I've stepped away from, some quietly discontinued."
+  title="Work"
+  description="Selected engineering work, products I’ve helped build, and independent projects in AI, developer tooling, and open source."
 >
   <div class="w-full max-w-[1200px] mx-auto px-6 md:px-12 lg:px-24 py-12 md:py-20 flex flex-col gap-12 md:gap-16">
-
-    <!-- Page header -->
     <header class="flex flex-col gap-2">
-      <span class="font-label-mono text-label-mono text-primary dark:text-primary-dark uppercase border border-border-main dark:border-border-main-dark px-2 py-1 self-start inline-block">
-        Projects
-      </span>
-      <h1 class="font-headline-xl-mobile md:font-headline-xl text-primary dark:text-primary-dark mt-2">
-        Things I've built.
+      <h1 class="font-headline-xl-mobile md:font-headline-xl text-primary dark:text-primary-dark">
+        Work
       </h1>
       <p class="font-body-lg text-secondary dark:text-secondary-dark max-w-2xl mt-2">
-        Startups, side projects, open source, family experiments. Some still alive, some retired.
+        Products I’ve helped ship, systems I’ve built with teams, and projects I work on independently.
       </p>
     </header>
 
-    <!-- Featured -->
-    {featuredProjects.length > 0 && (
-      <section class="flex flex-col gap-6">
-        <div class="border-b border-border-main dark:border-border-main-dark pb-3">
-          <h2 class="font-label-mono-bold text-label-mono-bold uppercase tracking-widest text-primary dark:text-primary-dark">
-            Featured
-          </h2>
-        </div>
-        <ul class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {featuredProjects.map((project) => (
-            <li><Project {...project} /></li>
+    {groups.map(({ id, title }) => (
+      <section aria-labelledby={id} class="flex flex-col gap-6">
+        <h2 id={id} class="font-headline-lg text-primary dark:text-primary-dark border-b border-border-main dark:border-border-main-dark pb-3">
+          {title}
+        </h2>
+        <ul class:list={[
+          id === "archive"
+            ? "divide-y divide-border-main dark:divide-border-main-dark"
+            : "grid grid-cols-1 md:grid-cols-2 gap-8",
+        ]}>
+          {projects.filter((project) => project.group === id).map((project) => (
+            <li><Project {...project} compact={id === "archive"} /></li>
           ))}
         </ul>
       </section>
-    )}
-
-    <!-- More projects -->
-    {otherProjects.length > 0 && (
-      <section class="flex flex-col gap-6">
-        <div class="border-b border-border-main dark:border-border-main-dark pb-3">
-          <h2 class="font-label-mono-bold text-label-mono-bold uppercase tracking-widest text-primary dark:text-primary-dark">
-            More projects
-          </h2>
-        </div>
-        <ul class="flex flex-col gap-4">
-          {otherProjects.map((project) => (
-            <li class="group">
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex flex-col md:flex-row md:items-baseline gap-1 md:gap-8 py-2"
-              >
-                <span class="font-label-mono text-xs uppercase tracking-wider text-secondary dark:text-secondary-dark w-28 shrink-0">
-                  [{project.status}]
-                </span>
-                <div class="flex-grow">
-                  <span class="font-body-lg text-primary dark:text-primary-dark group-hover:underline decoration-1 underline-offset-4">
-                    {project.name} <span class="font-mono text-xs text-muted dark:text-muted-dark ml-1">↗</span>
-                  </span>
-                  <p class="font-body-md text-secondary dark:text-secondary-dark mt-0.5">
-                    {project.description}
-                  </p>
-                </div>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
-
+    ))}
   </div>
 </Layout>

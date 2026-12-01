@@ -2,6 +2,7 @@
 title: "ADK sub_agents vs AgentTool: Two Delegation Patterns, One Critical Difference"
 description: "Comparing two distinct delegation patterns in Google ADK — sub_agents transfer pattern vs AgentTool invocation pattern."
 pubDate: "2026-02-27"
+category: "Applied AI"
 heroImage: "../../assets/images/posts/adk-sub-agents-banner.webp"
 heroImageAlt: "Banner reading 'ADK Sub Agent vs AgentTool' over a line drawing of a pipe that branches directly on the left and routes through a junction box on the right"
 originalUrl: "https://practicallyagents.com/articles/adk-sub-agents-vs-agent-tool/"

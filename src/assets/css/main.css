@@ -34,7 +34,7 @@
   --color-primary-dark: #f4f4f5;
   --color-secondary-dark: #a1a1aa;
   --color-on-surface-variant-dark: #a1a1aa;
-  --color-text-muted-dark: #71717a;
+  --color-text-muted-dark: #a1a1aa;
   --color-border-main-dark: #3f3f46;
   --color-border-dark: #27272a;
   --color-on-primary-dark: #000000;
@@ -53,6 +53,15 @@
   }
   html.dark {
     color-scheme: dark;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  html.dark :focus-visible {
+    outline-color: var(--color-primary-dark);
   }
 }
 
@@ -129,4 +138,14 @@
 }
 html.dark .prose img {
   border-color: var(--color-border-main-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

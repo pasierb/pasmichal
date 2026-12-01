@@ -2,6 +2,7 @@
 title: "How to Introduce Your Child to Programming: Using Minecraft to Turn Gamers into Creators"
 description: "A practical guide to introducing kids to programming through Minecraft Education Edition, using visual block-based tools like MakeCode and Scratch."
 pubDate: "2025-12-28"
+category: "Personal"
 heroImage: "../../assets/images/posts/minecraft-education-hero.webp"
 heroImageAlt: "Title card reading 'How to Introduce Your Child to Programming: Using Minecraft to Turn Gamers into Creators' beside the Minecraft Education logo and a screenshot of the MakeCode block editor"
 originalUrl: "https://srjrgames.com/blog/how-to-introduce-your-child-to-programming-using-minecraft-to-turn-gamers-into-creators/"
