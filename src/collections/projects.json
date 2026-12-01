@@ -1,16 +1,9 @@
 [
 	{
-		"name": "heft",
-		"description": "A CLI that gives each coding task its own Git worktree and agent. Herdr provides the terminal infrastructure; heft creates the workspace and hands off the prompt while your current task stays open.",
-		"image": "heft-concept.jpg",
-		"url": "https://github.com/pasierb/heft",
-		"status": "active",
-		"techStack": ["Go", "Git worktrees", "Herdr"],
-		"featured": true
-	},
-	{
 		"name": "Elaiia",
-		"description": "AI customer simulation platform by Delta Labs. Simulates how customer segments react to product concepts, pricing, and messaging so teams can test decisions before committing.",
+		"category": "Applied AI & Engineering Leadership",
+		"role": "Staff Software Engineer / Engineering Lead",
+		"description": "Building production multi-agent simulation systems for AI-powered market research, with a focus on orchestration, validation, evaluation, observability and reliability.",
 		"image": "elaiia-banner.jpg",
 		"url": "https://elaiia.ai",
 		"status": "active",
@@ -18,8 +11,38 @@
 		"featured": true
 	},
 	{
+		"name": "Notamify",
+		"category": "Entrepreneurship & Applied AI",
+		"role": "Co-founder & former CTO",
+		"description": "Co-founded and built an AI-powered aviation product that transforms complex NOTAM notices into structured, readable pre-flight briefings. I stepped down in 2024.",
+		"image": "notamify.png",
+		"url": "https://notamify.com",
+		"status": "stepped down",
+		"techStack": [
+			"Python",
+			"PostgreSQL",
+			"GCP",
+			"Docker",
+			"quart",
+			"OpenAI LLM"
+		],
+		"featured": true
+	},
+	{
+		"name": "heft",
+		"category": "Open Source & Developer Tooling",
+		"description": "One task, one worktree, one coding agent. An open-source tool for simplifying agentic development workflows.",
+		"image": "heft-concept.jpg",
+		"url": "https://github.com/pasierb/heft",
+		"articlePath": "/post/one-task-one-worktree-one-agent-why-i-built-heft",
+		"status": "active",
+		"techStack": ["Go", "Git worktrees", "Herdr"],
+		"featured": true
+	},
+	{
 		"name": "Practically Agents",
-		"description": "Consulting service helping companies design, build, and deploy production-grade AI agent systems integrated with existing workflows and tools.",
+		"category": "Applied AI & Technical Writing",
+		"description": "An independent initiative exploring practical approaches to AI agents, orchestration, evaluation and reliable AI engineering.",
 		"image": "practicallyagents.webp",
 		"url": "https://practicallyagents.com",
 		"status": "active",
@@ -33,22 +56,6 @@
 		"url": "https://srjrgames.com/",
 		"status": "active",
 		"techStack": ["Astro", "Unity", "C#"],
-		"featured": true
-	},
-	{
-		"name": "Notamify",
-		"description": "AI-powered platform that transforms complex NOTAM data into clear, actionable briefings, streamlining pre-flight preparations for aviation professionals. I stepped down in 2024, parting ways amicably with my co-founder.",
-		"image": "notamify.png",
-		"url": "https://notamify.com",
-		"status": "stepped down",
-		"techStack": [
-			"Python",
-			"PostgreSQL",
-			"GCP",
-			"Docker",
-			"quart",
-			"OpenAI LLM"
-		],
 		"featured": true
 	},
 	{

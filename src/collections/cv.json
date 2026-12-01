@@ -12,7 +12,7 @@
 	"linkedinDisplay": "linkedin.com/in/mpasierbski",
 	"github": "https://github.com/pasierb",
 	"githubDisplay": "github.com/pasierb",
-	"summary": "Staff Software Engineer and Engineering Lead with 15+ years building software, including at Google and AWS. I now lead engineering for Elaiia, a customer-facing Gen AI simulation platform, where I've shipped multi-agent workflows and the validation, tracing, evals, and cost controls they need in production. I also co-founded and shipped Notamify, an AI pre-flight briefing product.",
+	"summary": "I'm a Staff Software Engineer and Engineering Lead at Delta Labs in Zurich. I previously worked at Google and AWS. I lead engineering for Elaiia, a customer-facing Gen AI simulation platform, where I've shipped multi-agent workflows and the validation, tracing, evals, and cost controls they need in production. I co-founded and shipped Notamify, an AI pre-flight briefing product, and stepped down as CTO in 2024.",
 	"skills": {
 		"Production Gen AI": [
 			"LLM orchestration",
@@ -183,8 +183,7 @@
 			"url": "https://practicallyagents.com",
 			"urlDisplay": "practicallyagents.com",
 			"highlights": [
-				"Write about multi-agent orchestration, validation, evals, and agent interfaces based on production AI engineering work.",
-				"Build and open-source agent workflow prototypes to test the patterns I write about."
+				"Independent technical writing and experiments on multi-agent orchestration, validation, evals, and agent interfaces."
 			],
 			"tech": "LangChain, LangGraph, Google ADK, Astro, TypeScript, Python"
 		}

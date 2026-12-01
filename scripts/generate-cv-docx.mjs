@@ -242,7 +242,9 @@ const children = [
 						children: [
 							new ExternalHyperlink({
 								link: entry.url,
-								children: [new TextRun({ text: entry.name, style: "Hyperlink" })],
+								children: [
+									new TextRun({ text: entry.name, style: "Hyperlink" }),
+								],
 							}),
 						],
 					}

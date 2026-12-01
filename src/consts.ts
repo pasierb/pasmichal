@@ -21,7 +21,7 @@ export const SITE = {
 	ogWidth: 1200,
 	ogHeight: 630,
 	description:
-		"Michał Pasierbski — engineering leader and AI consultant in Zurich. 15+ years shipping products at Google, AWS and startups. Essays on AI engineering.",
+		"Michał Pasierbski is a Staff Software Engineer and engineering leader in Zurich, building reliable AI products. Previously at Google and AWS.",
 	sameAs: [
 		"https://x.com/pasmichal_",
 		"https://www.linkedin.com/in/mpasierbski",
