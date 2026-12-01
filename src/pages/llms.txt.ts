@@ -28,16 +28,21 @@ function link(name: string, url: string, notes: string[]): string {
  * too. Everything else in src/pages is either listed below or a detail page
  * already covered by the collection sections.
  */
-const PAGES: Array<[path: string, notes: string]> = [
-	["/", "Homepage: bio, featured writing and projects"],
+const PAGES: Array<[path: string, name: string, notes: string]> = [
+	["/", SITE.name, "Homepage: bio, featured writing and projects"],
 	[
 		"/about",
+		"About",
 		"Background, engineering leadership career history and how to get in touch",
 	],
-	["/services", "Consulting: AI engineering and shipping-velocity work"],
-	["/posts", "Full writing archive, grouped by year"],
-	["/podcasts", "Podcast and conference appearances"],
-	["/projects", "Products built and shipped"],
+	[
+		"/services",
+		"Technical advisory & collaboration",
+		"Production AI architecture, agentic systems, software reliability and engineering strategy",
+	],
+	["/posts", "Posts", "Full writing archive, grouped by year"],
+	["/podcasts", "Podcasts", "Podcast and conference appearances"],
+	["/projects", "Projects", "Products built and shipped"],
 ];
 
 export async function GET() {
@@ -97,14 +102,8 @@ export async function GET() {
 			.join("\n"),
 
 		"## Pages",
-		PAGES.map(([path, notes]) =>
-			link(
-				path === "/"
-					? SITE.name
-					: path.slice(1).replace(/^./, (c) => c.toUpperCase()),
-				canonicalFor(path),
-				[notes],
-			),
+		PAGES.map(([path, name, notes]) =>
+			link(name, canonicalFor(path), [notes]),
 		).join("\n"),
 
 		"## Optional",

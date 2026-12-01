@@ -5,13 +5,13 @@ import cv from "../collections/cv.json";
 import Layout from "../layouts/main.astro";
 
 const summaryParts = cv.summary.split(
-  /(Google and AWS|customer-facing Gen AI simulation platform|co-founded and shipped Notamify)/g,
+	/(Google and AWS|customer-facing Gen AI simulation platform|co-founded and shipped Notamify)/g,
 );
 ---
 
 <Layout
   title={`Résumé — ${cv.name}, ${cv.title}`}
-  description={`${cv.name}'s résumé: shipping Gen AI products to users, with 15+ years of software engineering experience across startups, Google, and AWS.`}
+  description={`${cv.name}'s résumé. Staff Software Engineer and Engineering Lead at Delta Labs. Previously at Google and AWS.`}
   noindex
   noHeader
   noFooter

@@ -139,31 +139,3 @@ export function videoObject(o: {
 		...(o.duration ? { duration: o.duration } : {}),
 	};
 }
-
-export function service(offers: { title: string; description: string }[]) {
-	return {
-		"@type": "Service",
-		"@id": `${canonicalFor("/services")}#service`,
-		name: "Fix the Vibe — vibe-code cleanup and audits",
-		serviceType: "Software code audit and remediation",
-		description:
-			"Security, infrastructure and code-quality audits for AI-generated codebases, plus an actionable remediation plan.",
-		url: canonicalFor("/services"),
-		provider: authorRef(),
-		areaServed: { "@type": "Place", name: "Worldwide" },
-		// No price/priceCurrency: the real number lives in the Stripe button, and
-		// inventing one here would be false structured data.
-		hasOfferCatalog: {
-			"@type": "OfferCatalog",
-			name: "Fix the Vibe engagements",
-			itemListElement: offers.map((offer) => ({
-				"@type": "Offer",
-				itemOffered: {
-					"@type": "Service",
-					name: offer.title,
-					description: offer.description,
-				},
-			})),
-		},
-	};
-}

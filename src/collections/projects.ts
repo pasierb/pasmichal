@@ -16,9 +16,12 @@ const imagesByName = new Map<string, ImageMetadata>(
 
 const projectSchema = z.object({
 	name: z.string(),
+	category: z.string().optional(),
+	role: z.string().optional(),
 	description: z.string(),
 	image: z.string(),
 	url: z.url(),
+	articlePath: z.string().startsWith("/post/").optional(),
 	status: z.enum(["active", "stepped down", "discontinued"]),
 	techStack: z.array(z.string()),
 	featured: z.boolean().optional().default(false),
@@ -36,3 +39,4 @@ export const projects: Project[] = rawProjects.map((p) => ({
 }));
 
 export const featuredProjects = projects.filter((p) => p.featured);
+export const selectedProjects = featuredProjects.filter((p) => p.category);

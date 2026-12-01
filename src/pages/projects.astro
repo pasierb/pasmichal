@@ -1,6 +1,6 @@
 ---
-import { Image } from "astro:assets";
 import { featuredProjects, projects } from "../collections/projects";
+import Project from "../components/project.astro";
 import Layout from "../layouts/main.astro";
 
 const otherProjects = projects.filter((p) => !p.featured);
@@ -35,48 +35,7 @@ const otherProjects = projects.filter((p) => !p.featured);
         </div>
         <ul class="grid grid-cols-1 md:grid-cols-2 gap-8">
           {featuredProjects.map((project) => (
-            <li>
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="border border-border-main dark:border-border-main-dark p-6 hover:bg-surface-container-low dark:hover:bg-surface-container-low-dark transition-colors duration-200 group block h-full flex flex-col"
-              >
-                {project.imageAsset && (
-                  <div class="border border-border-main dark:border-border-main-dark overflow-hidden aspect-[16/10] mb-5">
-                    <Image
-                      src={project.imageAsset}
-                      alt={project.name}
-                      layout="constrained"
-                      width={540}
-                      widths={[320, 540, 800]}
-                      sizes="(min-width: 768px) 540px, 100vw"
-                      format="webp"
-                      quality={80}
-                      loading="lazy"
-                      decoding="async"
-                      class="w-full h-full object-cover"
-                    />
-                  </div>
-                )}
-                <div class="flex-grow flex flex-col justify-between">
-                  <div>
-                    <h3 class="font-headline-lg text-2xl text-primary dark:text-primary-dark group-hover:underline decoration-2 underline-offset-4 flex items-center justify-between">
-                      <span>{project.name}</span>
-                      <span class="font-mono text-base text-muted dark:text-muted-dark">↗</span>
-                    </h3>
-                    <p class="font-body-md text-secondary dark:text-secondary-dark mt-2">
-                      {project.description}
-                    </p>
-                  </div>
-                  {project.techStack.length > 0 && (
-                    <div class="font-label-mono text-xs text-muted dark:text-muted-dark uppercase tracking-wider mt-5 pt-3 border-t border-border dark:border-border-dark">
-                      {project.techStack.join(" · ")}
-                    </div>
-                  )}
-                </div>
-              </a>
-            </li>
+            <li><Project {...project} /></li>
           ))}
         </ul>
       </section>

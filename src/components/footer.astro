@@ -1,5 +1,6 @@
 ---
 import socials from "../collections/socials.json";
+import { SITE } from "../consts";
 
 const isOutbound = (social: (typeof socials)[number]) =>
 	!social.url.startsWith("mailto:") && !social.url.startsWith("/");
@@ -12,11 +13,12 @@ const isOutbound = (social: (typeof socials)[number]) =>
         Michał Pasierbski
       </span>
       <span class="font-label-mono text-label-mono text-text-muted dark:text-text-muted-dark">
-        &copy; {new Date().getFullYear()} Michał Pasierbski. AI Product Engineering.
+        &copy; {new Date().getFullYear()} Michał Pasierbski. {SITE.jobTitle}.
       </span>
     </div>
     <div class="flex flex-wrap items-center gap-6 font-label-mono text-label-mono">
-      <a href="/services" class="text-text-muted dark:text-text-muted-dark hover:underline underline-offset-4">Consulting</a>
+      <a href="/services" class="text-text-muted dark:text-text-muted-dark hover:underline focus-visible:underline underline-offset-4">Advisory &amp; collaboration</a>
+      <a href="/#contact" class="text-text-muted dark:text-text-muted-dark hover:underline focus-visible:underline underline-offset-4">Contact</a>
       <a
         href="/rss.xml"
         class="text-text-muted dark:text-text-muted-dark hover:underline decoration-1 underline-offset-4 transition-colors hover:text-primary dark:hover:text-primary-dark"

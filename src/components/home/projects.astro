@@ -1,34 +1,18 @@
 ---
-import { projects } from "../../collections/projects";
+import { selectedProjects } from "../../collections/projects";
 import Project from "../project.astro";
-
-const activeProjects = projects.filter((p) => p.featured);
 ---
 
-<section class="max-w-4xl mx-auto px-7 lg:px-0 mb-20">
-  <div class="flex items-baseline justify-between mb-10">
-    <h2 class="text-xl font-semibold text-primary dark:text-primary-dark">
-      Latest Projects
-    </h2>
-    <a
-      href="/projects"
-      class="text-sm text-secondary dark:text-secondary-dark hover:text-primary dark:hover:text-primary-dark transition-colors"
-    >
-      View all projects ({projects.length})
-    </a>
-  </div>
-  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-    {
-      activeProjects.map((project) => (
-        <Project
-          name={project.name}
-          description={project.description}
-          imageAsset={project.imageAsset}
-          status={project.status}
-          url={project.url}
-          techStack={project.techStack}
-        />
-      ))
-    }
-  </div>
+<section id="selected-work" class="flex flex-col gap-6 md:gap-8">
+  <h2 class="font-label-mono-bold uppercase tracking-widest border-b border-border-main dark:border-border-main-dark pb-4">
+    Selected work
+  </h2>
+  <ul class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+    {selectedProjects.map((project) => (
+      <li><Project {...project} /></li>
+    ))}
+  </ul>
+  <a href="/projects" class="self-start font-body-md underline underline-offset-4 hover:text-secondary dark:hover:text-secondary-dark">
+    View all projects
+  </a>
 </section>
