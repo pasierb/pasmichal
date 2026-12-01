@@ -12,7 +12,7 @@ This is a personal blog and portfolio site built with:
 - **Biome** - Linting and formatting
 - **pnpm** - Package manager (the only lockfile; do not add `package-lock.json`)
 
-Requires Node 22.12+ (pinned in `.node-version`).
+Requires Node 22.23.4+ (pinned in `.node-version`).
 
 Tailwind 4 is configured in CSS. The theme, plugins, and the `dark` variant live in
 `src/assets/css/main.css` via `@theme`, `@plugin`, and `@custom-variant`. Dark

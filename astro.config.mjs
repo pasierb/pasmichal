@@ -4,8 +4,6 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
 import { lastmodByPath } from "./src/lib/content-dates.mjs";
 
-import netlify from "@astrojs/netlify";
-
 /** Real pages that should not be indexed, so they stay out of the sitemap too. */
 const NOINDEX = new Set(["/resume", "/404"]);
 
@@ -67,8 +65,4 @@ export default defineConfig({
 	// means zero internal redirect hops. @astrojs/sitemap reads this knob
 	// directly; keep canonicalFor() in src/lib/seo.ts in sync with it.
 	trailingSlash: "never",
-	// imageCDN defaults to true, which routes every image through Netlify's
-	// runtime /.netlify/images endpoint instead of optimizing at build time.
-	// This site is fully static, so keep the pre-optimized build output.
-	adapter: netlify({ imageCDN: false }),
 });
