@@ -1,6 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Shared instructions for agents working in this repository.
 
 ## Tech Stack & Architecture
 
@@ -14,19 +14,17 @@ This is a personal blog and portfolio site built with:
 
 Requires Node 22.12+ (pinned in `.node-version`).
 
-Tailwind 4 is configured CSS-first — there is no `tailwind.config.mjs`. The
-theme, plugins, and the `dark` variant all live at the top of
+Tailwind 4 is configured in CSS. The theme, plugins, and the `dark` variant live in
 `src/assets/css/main.css` via `@theme`, `@plugin`, and `@custom-variant`. Dark
-mode keys off a `.dark` class on `<html>`, so the `@custom-variant dark` line is
-load-bearing for every `dark:` utility in the codebase.
+mode keys off a `.dark` class on `<html>`. Keep the custom variant so Tailwind's
+`dark:` utilities follow that class.
 
-Fonts come from Astro's `fonts` config, which emits `--font-sans-family` and
-`--font-serif-family`. Those are deliberately *not* named `--font-sans` /
-`--font-serif`, because Tailwind 4 uses those names as its own theme keys;
-`@theme` composes the Astro variables into the Tailwind ones.
+Astro's `fonts` config emits `--font-sans-family` and `--font-mono-family`.
+Keep those names distinct from Tailwind's theme keys. The `@theme` block uses
+the Astro variables to define `--font-sans` and `--font-mono`.
 
-Markdown is rendered by **Sätteri**, Astro's native pipeline. There is no
-remark/rehype setup — adding a remark or rehype plugin would require installing
+Markdown uses **Sätteri**, Astro's native pipeline. To use a remark or rehype
+plugin, switch Markdown processors by installing
 `@astrojs/markdown-remark` and setting `markdown.processor`.
 
 ## Development Commands
@@ -41,7 +39,7 @@ pnpm build
 # Preview production build
 pnpm preview
 
-# Lint and format code
+# Check code and apply Biome fixes, including unsafe fixes
 pnpm check
 ```
 
@@ -51,7 +49,7 @@ pnpm check
 - `src/pages/` - Astro pages with dynamic routing
 - `src/layouts/` - Reusable page layouts
 - `src/components/` - Astro components
-- `src/collections/` - JSON data files for experiences, projects, menu
+- `src/collections/` - Site data for experiences, projects, and navigation
 
 ## Content System
 
@@ -66,14 +64,21 @@ Content schema is defined in `src/content.config.js` using Zod validation.
 
 - Dark mode support with localStorage persistence
 - Responsive design with TailwindCSS
-- Opt-in table of contents: set `toc: true` in a post's frontmatter and
+- To enable the table of contents, set `toc: true` in a post's frontmatter.
   `src/components/table-of-contents.astro` builds it from the headings returned
   by `render()`
 - SEO-friendly with proper meta tags
 
+## Work Tracking
+
+The project's Fizzy board is configured in `.fizzy.yaml`. For Fizzy tasks, use the
+[Fizzy skill](.agents/skills/fizzy/SKILL.md). Store credentials through
+`fizzy auth login` and keep the project config free of tokens.
+
 ## Writing Style Guidelines
 
-When creating content, follow the established tone from `.cursor/rules/writing-style.mdc`:
+When creating content, follow the [writing style guide](.cursor/rules/writing-style.mdc).
+
 - Pragmatic and candid approach
 - Direct, conversational language
 - Personal experience and practical insights
