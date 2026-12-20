@@ -10,7 +10,7 @@ export const SITE = {
 	alternateName: "Michal Pasierbski",
 	email: "mpasierbski@gmail.com",
 	twitterHandle: "@pasmichal_",
-	jobTitle: "Staff Software Engineer, Engineering Lead",
+	jobTitle: "Head of Engineering",
 	employer: { name: "Delta Labs AG", url: "https://delta-labs.ch" },
 	locale: "en_US",
 	/**
@@ -21,7 +21,7 @@ export const SITE = {
 	ogWidth: 1200,
 	ogHeight: 630,
 	description:
-		"Michał Pasierbski is a Staff Software Engineer and engineering leader in Zurich, building reliable AI products. Previously at Google and AWS.",
+		"Michał Pasierbski is Head of Engineering in Zurich, building reliable AI products. Previously at Google and AWS.",
 	sameAs: [
 		"https://x.com/pasmichal_",
 		"https://www.linkedin.com/in/mpasierbski",

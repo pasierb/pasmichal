@@ -1,6 +1,6 @@
 {
 	"name": "Michał Pasierbski",
-	"title": "Staff Software Engineer | Applied AI",
+	"title": "Head of Engineering | Applied AI",
 	"location": "Zurich Area, Switzerland",
 	"email": "mpasierbski@gmail.com",
 	"phone": "(+41) 76 295 38 84",
@@ -12,7 +12,7 @@
 	"linkedinDisplay": "linkedin.com/in/mpasierbski",
 	"github": "https://github.com/pasierb",
 	"githubDisplay": "github.com/pasierb",
-	"summary": "I'm a Staff Software Engineer and Engineering Lead at Delta Labs in Zurich. I previously worked at Google and AWS. I lead engineering for Elaiia, a customer-facing Gen AI simulation platform, where I've shipped multi-agent workflows and the validation, tracing, evals, and cost controls they need in production. I co-founded and shipped Notamify, an AI pre-flight briefing product, and stepped down as CTO in 2024.",
+	"summary": "I'm Head of Engineering at Delta Labs in Zurich. I previously worked at Google and AWS. I lead engineering for Elaiia, a customer-facing Gen AI simulation platform, where I've shipped multi-agent workflows and the validation, tracing, evals, and cost controls they need in production. I co-founded and shipped Notamify, an AI pre-flight briefing product, and stepped down as CTO in 2024.",
 	"skills": {
 		"Production Gen AI": [
 			"LLM orchestration",
@@ -61,7 +61,16 @@
 	},
 	"experiences": [
 		{
-			"dates": "06.2026 – Present",
+			"dates": "12.2026 – Present",
+			"role": "Head of Engineering",
+			"company": "Delta Labs AG",
+			"location": "Zurich, Switzerland",
+			"highlights": [],
+			"tech": "",
+			"logo": null
+		},
+		{
+			"dates": "06.2026 – 12.2026",
 			"role": "Staff Software Engineer, Engineering Lead",
 			"company": "Delta Labs AG",
 			"location": "Zurich, Switzerland",
