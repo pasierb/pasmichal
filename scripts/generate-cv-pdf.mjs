@@ -59,7 +59,9 @@ async function main() {
 	try {
 		console.log("📄 Launching Chromium...");
 		const browser = await chromium.launch({
-			executablePath: "/usr/bin/chromium",
+			executablePath: existsSync("/usr/bin/chromium")
+				? "/usr/bin/chromium"
+				: undefined,
 			args: [
 				"--no-sandbox",
 				"--disable-setuid-sandbox",
