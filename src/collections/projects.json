@@ -55,14 +55,14 @@
 	},
 	{
 		"name": "Practically Agents",
-		"category": "Independent technical writing",
-		"role": "Founder & technical author",
+		"category": "Software studio & engineering consultancy",
+		"role": "Founder",
 		"dates": "2025–present",
-		"description": "I publish hands-on experiments for engineers building AI agents, covering how to coordinate agents, validate their output, and evaluate how well they work.",
-		"image": "practicallyagents.webp",
+		"description": "At my one-person studio, I build apps and open-source tools like heft, then write about what I learn. I also help teams make architecture decisions and run AI systems in production.",
+		"image": "practicallyagents.jpg",
+		"imageAlt": "Practically Agents wordmark above illustrations of a computer, a notebook and a waving hand.",
 		"url": "https://practicallyagents.com",
 		"status": "active",
-		"techStack": ["Astro", "Netlify"],
 		"featuredOrder": 4
 	},
 	{
