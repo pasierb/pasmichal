@@ -15,14 +15,7 @@ const groups = [
   description="Selected engineering work, products I’ve helped build, and independent projects in AI, developer tooling, and open source."
 >
   <div class="w-full max-w-[1200px] mx-auto px-6 md:px-12 lg:px-24 py-12 md:py-20 flex flex-col gap-12 md:gap-16">
-    <header class="flex flex-col gap-2">
-      <h1 class="font-headline-xl-mobile md:font-headline-xl text-primary dark:text-primary-dark">
-        Work
-      </h1>
-      <p class="font-body-lg text-secondary dark:text-secondary-dark max-w-2xl mt-2">
-        Products I’ve helped ship, systems I’ve built with teams, and projects I work on independently.
-      </p>
-    </header>
+    <h1 class="font-headline-xl-mobile md:font-headline-xl text-primary dark:text-primary-dark">Work</h1>
 
     {groups.map(({ id, title }) => (
       <section aria-labelledby={id} class="flex flex-col gap-6">

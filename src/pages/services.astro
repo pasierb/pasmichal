@@ -1,45 +1,48 @@
 ---
+import { SITE } from "../consts";
 import Layout from "../layouts/main.astro";
+
+const linkClass =
+	"text-primary dark:text-primary-dark underline underline-offset-4";
 ---
 
 <Layout
   title="Technical advisory & collaboration"
-  description="Michał Pasierbski on production AI architecture, agentic systems, software reliability, and engineering strategy."
+  description="Michał Pasierbski advises founders and engineering teams on software architecture, migrations and testing AI features before release."
 >
-  <div class="w-full max-w-[1200px] mx-auto px-6 md:px-12 lg:px-24 py-12 md:py-20 flex flex-col gap-12 md:gap-16">
-    <header class="flex flex-col gap-2">
-      <h1 class="font-headline-xl-mobile md:font-headline-xl text-primary dark:text-primary-dark">
-        Technical advisory &amp; collaboration
-      </h1>
-      <p class="font-body-lg text-secondary dark:text-secondary-dark max-w-2xl mt-2">
-        My interests include production AI architecture, agentic systems, software reliability and engineering strategy.
-        I enjoy exchanging ideas with founders and engineering teams working on challenging technical problems.
+  <div class="mx-auto flex w-full max-w-[1200px] flex-col gap-10 px-6 py-12 md:gap-12 md:px-12 md:py-20 lg:px-24">
+    <header>
+      <h1 class="font-headline-xl-mobile md:font-headline-xl">Technical advisory</h1>
+      <p class="mt-4 max-w-2xl font-body-lg text-secondary dark:text-secondary-dark">
+        I give founders and engineering teams a second opinion on technical decisions that would be expensive to undo.
       </p>
-      <a href="/#contact" class="self-start mt-2 underline underline-offset-4 hover:text-secondary dark:hover:text-secondary-dark">
-        Get in touch
-      </a>
     </header>
 
-    <section class="flex flex-col gap-6">
-      <h2 class="font-label-mono-bold text-label-mono-bold uppercase tracking-widest text-primary dark:text-primary-dark border-b border-border-main dark:border-border-main-dark pb-3">
-        Writing and experiments
-      </h2>
-      <p class="font-body-md text-secondary dark:text-secondary-dark max-w-3xl">
-        For practical AI engineering resources and independent experiments, visit
-        <a href="https://practicallyagents.com" class="text-primary dark:text-primary-dark underline underline-offset-4">Practically Agents</a>.
+    <section class="flex max-w-2xl flex-col gap-3">
+      <h2 class="font-headline-lg">Is this AI feature ready to ship?</h2>
+      <p class="text-secondary dark:text-secondary-dark">
+        We’ll review examples from your product and decide which errors should block a release, which checks to automate and where you need human review.
       </p>
-      <ul class="flex flex-col gap-3 font-body-md text-body-md">
-        <li>
-          <a href="/post/trust-and-verify-ai-validation-layer" class="underline underline-offset-4 hover:text-secondary dark:hover:text-secondary-dark">
-            Trust and Verify: Every AI Generation Needs a Validation Layer
-          </a>
-        </li>
-        <li>
-          <a href="/post/one-task-one-worktree-one-agent-why-i-built-heft" class="underline underline-offset-4 hover:text-secondary dark:hover:text-secondary-dark">
-            One task, one worktree, one agent: why I built heft
-          </a>
-        </li>
-      </ul>
+      <a href="/post/trust-and-verify-ai-validation-layer" class:list={[linkClass, "self-start"]}>
+        How we check AI-generated reports at Delta Labs
+      </a>
+    </section>
+
+    <section class="flex max-w-2xl flex-col gap-3">
+      <h2 class="font-headline-lg">Do we need a rewrite?</h2>
+      <p class="text-secondary dark:text-secondary-dark">
+        I’ll help you compare a rewrite with smaller changes to the system you have. If a migration makes sense, we’ll pick one part to move first and decide how to measure the result.
+      </p>
+      <a href="/post/cloudflare-workers-kv-caveats" class:list={[linkClass, "self-start"]}>
+        Two surprises from EF’s Cloudflare Workers migration
+      </a>
+    </section>
+
+    <section class="border-t border-border-main pt-8 dark:border-border-main-dark">
+      <h2 class="font-headline-lg">Get in touch</h2>
+      <p class="mt-3 max-w-2xl text-secondary dark:text-secondary-dark">
+        Email me at <a href={`mailto:${SITE.email}`} class={linkClass}>{SITE.email}</a> with the decision you’re facing and the options you’re considering.
+      </p>
     </section>
   </div>
 </Layout>
