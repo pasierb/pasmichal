@@ -19,7 +19,7 @@
 		"category": "Aviation startup",
 		"role": "Co-founder & former CTO",
 		"dates": "2023–2024",
-		"description": "Pilots need to sift through dense aviation notices before a flight. I co-founded Notamify and built the backend that turns raw notices into readable pre-flight briefings. I stepped down as CTO in 2024.",
+		"description": "I co-founded Notamify and built the backend that turns raw aviation notices (NOTAMs) into readable pre-flight briefings for pilots. I stepped down as CTO in 2024.",
 		"image": "notamify.png",
 		"url": "https://notamify.com",
 		"status": "active",
