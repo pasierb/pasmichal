@@ -11,24 +11,24 @@ const appearances = (await getCollection("podcast")).sort(
 
 const topics = [
 	{
-		title: "Beyond the Demo: Running AI Agents in Production",
+		title: "When AI agents get it wrong",
 		description:
-			"How to validate agent output, trace failures, and use evaluations to compare models and prompts while keeping latency and cost in check.",
+			"How we trace a bad answer, test a fix and compare the cost of different models at Delta Labs.",
 	},
 	{
-		title: "The AI-Native Software Engineer",
+		title: "Which coding tasks do I give to agents?",
 		description:
-			"How I use coding agents to explore a codebase, write and review changes, and verify what ships. The habits that help engineers stay accountable for the result.",
+			"How I split up tasks, review the changes and check what actually works.",
 	},
 	{
-		title: "From Zero to One: Building an AI Startup",
+		title: "Building Notamify for pilots",
 		description:
-			"What I learned co-founding Notamify, from turning raw aviation notices into usable pilot briefings to getting the first version into users’ hands.",
+			"How we turned raw aviation notices into pre-flight briefings and got the first version into pilots’ hands.",
 	},
 	{
-		title: "Simple Is Hard",
+		title: "Keeping software simple",
 		description:
-			"How to get clear on the problem, make fewer architectural bets, and choose designs your team can still understand and change a year later.",
+			"How to decide which parts of a system to build now and which decisions can wait.",
 	},
 ];
 
@@ -48,39 +48,32 @@ const invitation = `mailto:${SITE.email}?subject=${encodeURIComponent(
       <h1 class="font-headline-xl-mobile md:font-headline-xl text-primary dark:text-primary-dark">
         Speaking &amp; conversations
       </h1>
-      <p class="font-body-lg text-secondary dark:text-secondary-dark max-w-2xl">
-        I enjoy sharing practical lessons from building software and leading engineering teams. I’m interested in what it takes to run AI agents in production, build products from scratch, and keep software simple enough to maintain.
-      </p>
-      <a href={invitation} class="self-start border border-primary dark:border-primary-dark bg-primary dark:bg-primary-dark text-on-primary dark:text-on-primary-dark px-4 py-2 font-body-md transition-colors hover:bg-transparent dark:hover:bg-transparent hover:text-primary dark:hover:text-primary-dark">
-        Invite me to speak
-      </a>
-      <p class="font-body-md text-secondary dark:text-secondary-dark max-w-2xl">
-        Tell me about your audience, the date and format, and what you’d like to cover.
-      </p>
-    </header>
-
-    <section class="flex flex-col gap-6">
-      <h2 class="border-b border-border-main pb-3 font-headline-lg dark:border-border-main-dark">
-        Suggested topics
-      </h2>
       <ul class="grid gap-6 md:grid-cols-2 md:gap-8">
         {topics.map(({ title, description }) => (
           <li class="flex flex-col gap-2">
-            <h3 class="font-body-lg text-body-lg font-medium text-primary dark:text-primary-dark">
+            <h2 class="font-body-lg text-body-lg font-medium text-primary dark:text-primary-dark">
               {title}
-            </h3>
+            </h2>
             <p class="font-body-md text-secondary dark:text-secondary-dark">{description}</p>
           </li>
         ))}
       </ul>
-    </section>
+      <div class="mt-4 flex flex-col gap-3">
+        <a href={invitation} class="self-start border border-primary dark:border-primary-dark bg-primary dark:bg-primary-dark text-on-primary dark:text-on-primary-dark px-4 py-2 font-body-md transition-colors hover:bg-transparent dark:hover:bg-transparent hover:text-primary dark:hover:text-primary-dark">
+          Invite me to speak
+        </a>
+        <p class="font-body-md text-secondary dark:text-secondary-dark max-w-2xl">
+          Tell me about your audience, the date and format, and what you’d like to cover.
+        </p>
+      </div>
+    </header>
 
     <section class="flex flex-col gap-4">
       <h2 class="border-b border-border-main pb-3 font-headline-lg dark:border-border-main-dark">
         Speaker bio
       </h2>
       <p class="select-text font-body-md text-secondary dark:text-secondary-dark max-w-3xl">
-        Michał Pasierbski is Head of Engineering at Delta Labs in Zurich. He leads engineering for Elaiia, where he builds and runs multi-agent workflows in production. He has worked in software engineering since 2009, including roles at Google and AWS. He co-founded Notamify, an AI pre-flight briefing product, and previously served as its CTO. He writes about building AI agents at Practically Agents.
+        Michał Pasierbski leads engineering at Delta Labs in Zurich, where his team builds AI simulations for market research. He previously worked at Google and AWS and co-founded Notamify, a pre-flight briefing tool for pilots.
       </p>
       <a href={headshot.src} download="michal-pasierbski-headshot.png" class:list={[linkClass, "self-start font-body-md"]}>
         Download headshot (PNG)

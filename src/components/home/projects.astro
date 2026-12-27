@@ -1,18 +1,27 @@
 ---
+import { Image } from "astro:assets";
 import { featuredProjects } from "../../collections/projects";
-import Project from "../project.astro";
 ---
 
-<section id="selected-work" class="flex flex-col gap-6 md:gap-8">
-  <h2 class="font-headline-lg border-b border-border-main dark:border-border-main-dark pb-4">
-    Selected work
-  </h2>
-  <ul class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-    {featuredProjects.map((project) => (
-      <li><Project {...project} /></li>
+<section id="selected-work">
+  <div class="section-heading">
+    <h2>Selected work</h2>
+    <a href="/projects">All work <span aria-hidden="true">→</span></a>
+  </div>
+  <ul>
+    {featuredProjects.map(({ name, url, imageAsset, description, articlePath }) => (
+      <li class="grid items-center gap-5 border-b border-white/10 py-7 sm:grid-cols-[24%_1fr] sm:gap-9">
+        {imageAsset && (
+          <Image src={imageAsset} alt="" width={480} class="aspect-video w-full rounded-md object-cover" />
+        )}
+        <div>
+          <h3 class="mb-2 text-xl font-medium">
+            <a href={url}>{name} <span aria-hidden="true" class="text-base text-[#ff8154]">↗</span></a>
+          </h3>
+          <p>{description}</p>
+          {articlePath && <a href={articlePath} class="marker-link mt-2 inline-block text-sm">Read the {name} write-up</a>}
+        </div>
+      </li>
     ))}
   </ul>
-  <a href="/projects" class="self-start font-body-md underline underline-offset-4 hover:text-secondary dark:hover:text-secondary-dark">
-    View all work
-  </a>
 </section>

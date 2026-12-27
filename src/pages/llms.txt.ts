@@ -33,12 +33,12 @@ const PAGES: Array<[path: string, name: string, notes: string]> = [
 	[
 		"/about",
 		"About",
-		"Background, engineering leadership career history and how to get in touch",
+		"Background, current work and contact details",
 	],
 	[
 		"/services",
 		"Technical advisory & collaboration",
-		"Production AI architecture, agentic systems, software reliability and engineering strategy",
+		"Software architecture reviews, AI troubleshooting and testing",
 	],
 	["/posts", "Writing", "Featured articles and writing archive"],
 	["/podcasts", "Speaking", "Talks, interviews, podcasts and speaking topics"],

@@ -21,27 +21,6 @@ const appearances = (await getCollection("podcast")).sort(
 const contactProfiles = socials.filter(
 	({ label }) => label === "LinkedIn" || label === "GitHub",
 );
-const primaryActionClass =
-	"font-label-mono min-h-11 px-3.5 py-2 bg-primary text-on-primary dark:bg-primary-dark dark:text-on-primary-dark hover:opacity-85 transition-opacity inline-flex items-center border border-border-main dark:border-border-main-dark";
-
-const expertise = [
-	[
-		"Production AI",
-		"I build and operate AI systems with the evaluation, validation and observability they need in production.",
-	],
-	[
-		"Software architecture and reliability",
-		"I design systems teams can maintain, with clear boundaries and enough visibility to diagnose failures.",
-	],
-	[
-		"Engineering leadership",
-		"I lead engineering teams, make technical decisions and keep writing code with the people who build the product.",
-	],
-	[
-		"Product engineering",
-		"I turn ambiguous problems into useful products, starting with the smallest thing that can help someone.",
-	],
-];
 ---
 
 <Layout
@@ -55,147 +34,90 @@ const expertise = [
     <JsonLd data={graph(person(profilePic.src), website())} />
   </Fragment>
 
-  <div class="mx-auto flex w-full max-w-[1200px] flex-col gap-14 px-6 py-12 md:gap-20 md:px-12 md:py-16 lg:px-24">
-
-    <!-- Hero Section -->
-    <section class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-4 sm:items-start sm:gap-x-8 md:gap-x-12">
-      <div class="size-18 overflow-hidden rounded-lg sm:row-span-2 sm:h-40 sm:w-32 md:h-50 md:w-40">
-        <Image
-          src={profilePic}
-          alt="Michał Pasierbski"
-          width={200}
-          height={200}
-          densities={[1, 2]}
-          format="webp"
-          quality={85}
-          loading="eager"
-          decoding="async"
-          class="w-full h-full object-cover object-top"
-        />
-      </div>
-      <div class="flex items-center gap-2">
-        <span class="font-label-mono-bold">{SITE.name}</span>
-        <button
-          id="pronounce-btn"
-          type="button"
-          aria-label="Hear my name pronounced"
-          class="inline-flex size-10 cursor-pointer items-center justify-center text-text-muted hover:text-primary dark:text-text-muted-dark dark:hover:text-primary-dark"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+  <div class="home mx-auto w-full max-w-[1200px] overflow-clip px-6 pb-20 md:px-12 lg:px-24">
+    <section class="hero grid items-center gap-y-7 pt-7 pb-14 sm:grid-cols-[55%_45%] sm:py-15 lg:py-18">
+      <div class="relative z-10">
+        <div class="mb-6 flex items-center gap-3 font-mono text-xs tracking-wide text-zinc-300">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+            <rect width="16" height="16" rx="2" fill="#ed493b"/>
+            <path stroke="white" stroke-width="3" d="M8 3v10M3 8h10"/>
           </svg>
-        </button>
-      </div>
-      <div class="col-span-2 flex flex-col gap-4 sm:col-span-1 sm:col-start-2">
-        <h1 class="font-headline-xl-mobile md:font-headline-xl text-primary dark:text-primary-dark text-balance">
-          Engineering reliable AI products.
+          Zurich, Switzerland
+        </div>
+        <h1 class="leading-[0.92] tracking-[-0.045em]">
+          Michał<br />Pasierbski<span class="accent">.</span>
+          <button id="pronounce-btn" type="button" aria-label="Hear my name pronounced"
+            class="inline-flex size-11 cursor-pointer items-center justify-center align-middle text-zinc-400 hover:text-[#ff8154]">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true">
+              <path d="M11 5 6 9H2v6h4l5 4zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" />
+            </svg>
+          </button>
         </h1>
-        <p class="font-body-lg text-secondary dark:text-secondary-dark max-w-3xl">
-          I'm Michał, Head of Engineering and a product builder based in Zurich, Switzerland. I build production AI systems, lead engineering teams and turn complex ideas into reliable software products.
+      </div>
+      <div class="relative mx-auto my-[10%] w-[54%] max-w-60 sm:my-0 sm:max-w-none sm:col-start-2 sm:row-span-2 sm:w-[76%] sm:translate-x-[2%] lg:w-[82%] lg:translate-x-[6%]">
+        <svg aria-hidden="true" viewBox="-320 -320 640 640" class="absolute top-1/2 left-1/2 w-[149%] sm:w-[143%] lg:w-[155%] -translate-1/2 accent" fill="none" stroke="currentColor" stroke-width="0.85">
+          <defs>
+            <path id="contour" d="M-207 0C-196-87-239-140-157-163S-79-249 5-226S91-157 170-139S210-51 247 16S234 97 166 139S120 235 23 212S-52 180-146 186S-218 87-207 0Z"/>
+          </defs>
+          {Array.from({ length: 24 }, (_, i) => (
+            <use href="#contour" transform={`rotate(${i * 1.9}) scale(${0.79 + i * 0.02})`} opacity={1 - i * 0.032} />
+          ))}
+        </svg>
+        <Image src={profilePic} alt="Michał Pasierbski" width={400} densities={[1, 2]} format="webp"
+          quality={85} loading="eager" class="relative w-full rounded-full" />
+      </div>
+      <div class="relative max-w-[29rem] sm:pr-6">
+        <p class="text-lg leading-relaxed">
+          I’m Head of Engineering at <a class="marker-link" href={SITE.employer.url}>Delta Labs</a>, where I build AI systems that simulate how customers respond to new products and prices.
         </p>
-        <p class="font-body-md text-secondary dark:text-secondary-dark">
-          Currently at <a href={SITE.employer.url} class="text-primary dark:text-primary-dark underline underline-offset-4">Delta Labs</a>.
-          Previously at Google and AWS. Co-founder and former CTO of <a href="https://notamify.com" class="text-primary dark:text-primary-dark underline underline-offset-4">Notamify</a>.
-        </p>
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 mt-2">
-          <a href="#selected-work" class={primaryActionClass}>Explore my work</a>
-          <a href="#contact" class="font-body-md underline underline-offset-4 hover:text-secondary dark:hover:text-secondary-dark">Get in touch</a>
-        </div>
-        <div class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
-          <a href="/about" class="underline underline-offset-4 hover:text-secondary dark:hover:text-secondary-dark">About me</a>
-          <a href="/projects" class="underline underline-offset-4 hover:text-secondary dark:hover:text-secondary-dark">Work</a>
-          <a href="/resume" class="underline underline-offset-4 hover:text-secondary dark:hover:text-secondary-dark">Résumé</a>
+        <p class="mt-3">Previously at Google and AWS. Co-founder and former CTO of <a class="marker-link" href="https://notamify.com">Notamify</a>.</p>
+        <div class="mt-7 flex items-center gap-7 text-sm font-medium">
+          <a href="#contact" class="inline-flex min-h-11 items-center gap-3 rounded-md bg-[#ff8154] px-5 text-black hover:bg-[#ff996f]">Get in touch <span aria-hidden="true">↘</span></a>
+          <a href="/resume" class="marker-link">Résumé</a>
         </div>
       </div>
-    </section>
-
-    <section aria-labelledby="career-highlights" class="flex flex-col gap-6 md:gap-8">
-      <h2 id="career-highlights" class="border-b border-border-main pb-4 font-headline-lg dark:border-border-main-dark">
-        Career highlights
-      </h2>
-      <ul class="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8 font-body-md text-secondary dark:text-secondary-dark">
-        <li>
-          <strong class="block font-headline-lg text-primary dark:text-primary-dark mb-2">17+ years</strong>
-          In software engineering
-        </li>
-        <li>
-          <strong class="block font-headline-lg text-primary dark:text-primary-dark mb-2">300k+</strong>
-          Monthly active users at the Google Business Manager launch. I led authentication and access management.
-        </li>
-        <li>
-          <strong class="block font-headline-lg text-primary dark:text-primary-dark mb-2">About 13M</strong>
-          Requests per day on EF product pages. I designed the Cloudflare Workers migration.
-        </li>
-      </ul>
     </section>
 
     <SelectedWork />
 
-    <section aria-labelledby="expertise-heading" class="flex flex-col gap-6 md:gap-8">
-      <h2 id="expertise-heading" class="border-b border-border-main pb-4 font-headline-lg dark:border-border-main-dark">What I work on</h2>
-      <dl class="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-        {expertise.map(([area, description]) => (
-          <div>
-            <dt class="font-semibold">{area}</dt>
-            <dd class="mt-1 max-w-prose text-secondary dark:text-secondary-dark">{description}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-
-    <section aria-labelledby="featured-writing-heading" class="flex flex-col gap-6 md:gap-8">
-      <h2 id="featured-writing-heading" class="border-b border-border-main pb-4 font-headline-lg dark:border-border-main-dark">Featured writing</h2>
-      <ol class="grid gap-x-8 gap-y-5 sm:grid-cols-2 md:gap-y-6">
-        {featuredPosts.map((post) => (
-          <li><WritingEntry post={post} featured /></li>
-        ))}
+    <section class="mt-20">
+      <div class="section-heading">
+        <h2>Writing</h2>
+        <a href="/posts">All articles <span aria-hidden="true">→</span></a>
+      </div>
+      <ol class="grid gap-7 pt-7 sm:grid-cols-2">
+        {featuredPosts.map((post) => <li><WritingEntry post={post} featured /></li>)}
       </ol>
-      <a href="/posts" class="self-start font-body-md underline underline-offset-4 hover:text-secondary dark:hover:text-secondary-dark">View all articles</a>
     </section>
 
-    <section aria-labelledby="speaking-heading" class="flex flex-col gap-6 md:gap-8">
-      <h2 id="speaking-heading" class="border-b border-border-main pb-4 font-headline-lg dark:border-border-main-dark">
-        Speaking &amp; appearances
-      </h2>
-      <ul class="flex flex-col gap-5 md:gap-6">
-        {appearances.slice(0, 3).map((appearance) => (
-          <li class="flex flex-col gap-1 md:flex-row md:items-baseline md:gap-8">
-            <time datetime={appearance.data.pubDate.toISOString()} class="w-32 shrink-0 font-label-mono text-secondary dark:text-secondary-dark">
-              {formatMonth(appearance.data.pubDate)}
+    <section class="mt-20">
+      <div class="section-heading">
+        <h2>Speaking</h2>
+        <a href="/podcasts">All appearances <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="grid gap-6 pt-7">
+        {appearances.slice(0, 3).map(({ data }) => (
+          <li class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-8">
+            <time datetime={data.pubDate.toISOString()} class="w-28 shrink-0 font-label-mono text-secondary-dark">
+              {formatMonth(data.pubDate)}
             </time>
             <div>
-              <a href={appearance.data.link} class="font-body-lg underline-offset-4 hover:underline">
-                {appearance.data.title}
-              </a>
-              <p class="text-secondary dark:text-secondary-dark">{appearance.data.author}</p>
+              <a href={data.link} class="font-body-lg">{data.title} <span aria-hidden="true">↗</span></a>
+              <p>{data.author}</p>
             </div>
           </li>
         ))}
       </ul>
-      <a href="/podcasts" class="self-start font-body-md underline underline-offset-4 hover:text-secondary dark:hover:text-secondary-dark">View speaking and appearances</a>
     </section>
 
-    <section aria-labelledby="personal-heading" class="flex flex-col gap-4">
-      <h2 id="personal-heading" class="border-b border-border-main pb-4 font-headline-lg dark:border-border-main-dark">Beyond the keyboard</h2>
-      <p class="max-w-prose font-body-lg text-secondary dark:text-secondary-dark">
-        I taught myself to code and still like learning by making things. I’m a father and a motorcyclist, and some of my favorite projects are the games I build with my son.
-      </p>
-      <a href="/about" class="self-start underline underline-offset-4 hover:text-secondary dark:hover:text-secondary-dark">More about me</a>
-    </section>
-
-    <section id="contact" tabindex="-1" aria-labelledby="contact-heading" class="flex flex-col gap-6 border-t border-border-main dark:border-border-main-dark pt-8">
-      <h2 id="contact-heading" class="font-headline-lg text-primary dark:text-primary-dark">
-        Good things start with a conversation.
-      </h2>
-      <p class="font-body-lg text-secondary dark:text-secondary-dark max-w-3xl">
-        I'm always interested in meeting thoughtful engineers, founders and people building ambitious products. Feel free to reach out about engineering, applied AI, speaking opportunities or professional collaborations.
-      </p>
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <a href={`mailto:${SITE.email}`} class={primaryActionClass}>Say hello<span class="sr-only"> by email</span></a>
-        {contactProfiles.map(({ label, url }) => (
-          <a href={url} class="font-body-md underline underline-offset-4 hover:text-secondary dark:hover:text-secondary-dark">{label}</a>
-        ))}
+    <section class="mt-20" id="contact" tabindex="-1">
+      <div class="section-heading">
+        <h2>Get in touch</h2>
+        <a href="/about">About me <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+        <a href={`mailto:${SITE.email}`} class="marker-link">{SITE.email}</a>
+        {contactProfiles.map(({ label, url }) => <a href={url} class="marker-link">{label}</a>)}
       </div>
     </section>
   </div>
@@ -206,3 +128,40 @@ const expertise = [
     new Audio("/assets/audio/name.m4a").play();
   });
 </script>
+
+<style>
+  .home {
+    color: #f5f1e9;
+  }
+  .home :global(:is(h1, h2)) {
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  h1 {
+    font-size: clamp(3rem, 16vw, 6.75rem);
+  }
+  @media (min-width: 40rem) {
+    h1 { font-size: min(8.6vw, 6.75rem); }
+  }
+  .accent, .home :global(a:not([href="#contact"]):hover) {
+    color: #ff8154;
+  }
+  .home :global(p) {
+    color: #babbbd;
+  }
+  p a {
+    color: #f5f1e9;
+  }
+  .home :global(.section-heading) {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #ffffff30;
+    font-size: 0.875rem;
+  }
+  .home :global(h2) {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+  }
+</style>

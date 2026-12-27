@@ -5,7 +5,7 @@
 		"category": "Delta Labs",
 		"role": "Head of Engineering",
 		"dates": "2026–present",
-		"description": "Elaiia simulates how customers might react to new products, prices or campaigns. I built the multi-agent simulation pipelines, report validation and tools for comparing models and prompts.",
+		"description": "I built the simulations behind Elaiia’s market research reports and the checks that catch contradictory answers before clients see them.",
 		"image": "elaiia.png",
 		"imageAlt": "Groups of people connected by purple waves of light in Elaiia’s customer simulation illustration.",
 		"url": "https://www.delta-labs.ch/",
@@ -19,19 +19,19 @@
 		"category": "Aviation startup",
 		"role": "Co-founder & former CTO",
 		"dates": "2023–2024",
-		"description": "I co-founded Notamify and built the backend that turns raw aviation notices (NOTAMs) into readable pre-flight briefings for pilots. I stepped down as CTO in 2024.",
+		"description": "I built the backend that turns aviation notices (NOTAMs) into pre-flight briefings pilots can read at a glance.",
 		"image": "notamify.png",
 		"url": "https://notamify.com",
 		"status": "active",
 		"techStack": ["Python", "FastAPI", "PostgreSQL", "GCP", "Docker", "OpenAI"],
-		"featuredOrder": 2
+		"featuredOrder": 3
 	},
 	{
 		"name": "Google Business Manager",
 		"group": "professional",
 		"category": "Google",
 		"role": "Software Engineer",
-		"description": "Business Manager gives merchants one place to connect apps and control who can access them. I led the design and implementation of sign-in and access management for the hub, which launched to more than 300,000 monthly active users."
+		"description": "I led the work on sign-in and access controls so merchants could manage who uses their connected apps. Business Manager launched with over 300,000 monthly active users."
 	},
 	{
 		"name": "EF platform architecture",
@@ -39,36 +39,35 @@
 		"category": "EF Education First",
 		"role": "Lead Software Engineer & Platform Team Lead",
 		"dates": "2019–2020",
-		"description": "I designed the move of EF’s product page traffic to Cloudflare Workers and worked with Cloudflare on the migration, which covered about 13 million requests a day. I also led the four-person platform team that automated builds and deployments for internal teams.",
+		"description": "I designed the migration of EF’s product pages to Cloudflare Workers. Those pages handled about 13 million requests a day.",
 		"techStack": ["Cloudflare Workers", "TypeScript", "Go", "Terraform"]
 	},
 	{
 		"name": "heft",
 		"category": "Open source developer tooling",
-		"description": "I built heft to start a second coding task without disturbing the first. One command gives the task its own Git worktree and opens a Herdr workspace for its coding agent.",
+		"description": "One command creates a Git worktree and opens a Herdr workspace so a coding agent can start a second task without disturbing the first.",
 		"image": "heft-concept.jpg",
 		"imageAlt": "Separate flocks graze across the same hills, illustrating how heft keeps coding tasks apart.",
 		"url": "https://github.com/pasierb/heft",
 		"articlePath": "/post/one-task-one-worktree-one-agent-why-i-built-heft",
 		"status": "active",
-		"techStack": ["Go", "Git worktrees", "Herdr"],
-		"featuredOrder": 3
+		"techStack": ["Go", "Git worktrees", "Herdr"]
 	},
 	{
 		"name": "Practically Agents",
 		"category": "Software studio & engineering consultancy",
 		"role": "Founder",
 		"dates": "2025–present",
-		"description": "At my one-person studio, I build apps and open-source tools like heft, then write about what I learn. I also help teams make architecture decisions and run AI systems in production.",
+		"description": "My one-person studio. I build open-source tools like heft and help teams design and test AI systems.",
 		"image": "practicallyagents.jpg",
 		"imageAlt": "Practically Agents wordmark above illustrations of a computer, a notebook and a waving hand.",
 		"url": "https://practicallyagents.com",
 		"status": "active",
-		"featuredOrder": 4
+		"featuredOrder": 2
 	},
 	{
 		"name": "Sr. Jr. Games",
-		"description": "My son and I make games and share what we learn about developing games with kids.",
+		"description": "My son and I make games together and write about how we build them.",
 		"image": "srjrgames.png",
 		"imageAlt": "Sr. Jr. Games homepage with links to the studio’s games and blog.",
 		"url": "https://srjrgames.com/",
@@ -86,7 +85,7 @@
 	{
 		"name": "Glow & Flow",
 		"role": "Website development",
-		"description": "I built the website for Glow & Flow, my wife’s beauty salon, and support the business through my work on the site.",
+		"description": "I built and maintain the website for my wife’s beauty salon.",
 		"image": "glownflow.webp",
 		"imageAlt": "Glow & Flow homepage with a link to book a salon appointment.",
 		"url": "https://glownflow.ch/",
@@ -94,13 +93,13 @@
 	},
 	{
 		"name": "pyaixm",
-		"description": "Python bindings for AIXM (Aeronautical Information Exchange Model), enabling parsing and working with AIXM 5.1 XML messages for aviation data like airports, airspaces, runways, and waypoints.",
+		"description": "Python bindings for reading AIXM 5.1 XML data about airports, airspace, runways and waypoints.",
 		"url": "https://github.com/skymerse/pyaixm",
 		"techStack": ["Python", "xsdata"]
 	},
 	{
 		"name": "On Marketing Assets Gen",
-		"description": "A prototype Instagram post generator for the On brand, built with Google ADK. Chains two agents — an ideation agent that reads mood boards and product catalogs, and an assets generator that produces image variations using Gemini.",
+		"description": "A prototype that turns On’s mood boards and product catalogs into Instagram posts. One agent proposes ideas and another uses Gemini to generate images.",
 		"url": "https://github.com/practicallyagents/on-marketing-assets-gen",
 		"techStack": ["Python", "Google ADK", "Gemini"]
 	},
@@ -118,32 +117,32 @@
 		"group": "archive",
 		"category": "AWS Labs open source",
 		"dates": "First published 2021",
-		"description": "AWS Device Farm service for WebdriverIO that enables desktop browser testing on AWS infrastructure.",
+		"description": "Run WebdriverIO browser tests on AWS Device Farm.",
 		"url": "https://github.com/awslabs/wdio-aws-device-farm-service",
 		"techStack": ["TypeScript", "WebdriverIO", "AWS Device Farm", "Vite"]
 	},
 	{
 		"name": "Pigeon Revenge",
-		"description": "A fun infinite runner game where you play as a pigeon taking revenge on pedestrians. A father-and-son game dev project.",
+		"description": "An endless runner my son and I built together. You play a pigeon out for revenge on pedestrians.",
 		"url": "https://srjrgames.com/projects/pigeon-revenge/",
 		"techStack": ["Unity", "C#"]
 	},
 	{
 		"name": "FamilyKit",
-		"description": "A Flutter app for organizing family life — calendar, notes, and chores management in one place.",
+		"description": "A shared calendar, notes and chore list for families, built with Flutter.",
 		"url": "https://familykit.app/",
 		"techStack": ["Flutter", "Dart", "Firebase"]
 	},
 	{
 		"name": "Sauna Tracker",
-		"description": "A Fitbit smartwatch app for tracking hot and cold exposure sessions to optimize sauna and cold therapy routines.",
+		"description": "A Fitbit app for tracking time in the sauna and cold plunges.",
 		"url": "https://gallery.fitbit.com/details/d757a093-bec5-4ae8-8abc-5f9f4cc77971",
 		"techStack": ["TypeScript", "Fitbit SDK"]
 	},
 	{
 		"name": "SiteShooter",
 		"group": "archive",
-		"description": "A web application for capturing website screenshots, powered by serverless infrastructure.",
+		"description": "A serverless tool for capturing website screenshots.",
 		"url": "https://github.com/pasierb/siteshooter",
 		"status": "discontinued",
 		"techStack": [
@@ -159,7 +158,7 @@
 	{
 		"name": "Stencilbot",
 		"group": "archive",
-		"description": "A tool for automating social media preview image generation — Twitter cards, OG images, YouTube thumbnails, and blog headers from templates.",
+		"description": "Generate social previews, YouTube thumbnails and blog headers from templates.",
 		"url": "https://github.com/pasierb/stencilbot",
 		"status": "discontinued",
 		"techStack": ["TypeScript", "Node.js", "Lerna"]
@@ -167,7 +166,7 @@
 	{
 		"name": "vue-forminator",
 		"group": "archive",
-		"description": "Schema-based form fields factory for Vue.js that generates form components from JSON schemas with support for Bootstrap and Bulma.",
+		"description": "Generate Vue forms from JSON schemas with Bootstrap or Bulma styles.",
 		"url": "https://github.com/pasierb/vue-forminator",
 		"status": "discontinued",
 		"techStack": ["Vue.js", "JavaScript"]

@@ -10,8 +10,8 @@ const section = pathname.startsWith("/post/")
 		: pathname;
 ---
 
-<header class="w-full border-b border-border-main dark:border-border-main-dark">
-  <div class="mx-auto flex w-full max-w-[1200px] flex-wrap items-center justify-between gap-x-6 px-6 py-4 md:px-12 lg:px-24">
+<header class="w-full">
+  <div class="mx-auto flex w-full max-w-[1200px] flex-wrap items-center justify-between gap-x-6 px-6 py-5 md:px-12 lg:px-24">
     <Logo />
     <button
       id="primary-menu-button"
@@ -19,27 +19,27 @@ const section = pathname.startsWith("/post/")
       hidden
       aria-expanded="false"
       aria-controls="primary-menu"
-      class="min-h-11 cursor-pointer border border-border-main px-3 font-label-mono dark:border-border-main-dark md:hidden"
+      class="min-h-11 cursor-pointer text-sm md:hidden"
     >
       Menu
     </button>
     <nav
       id="primary-menu"
       aria-label="Primary"
-      class="mt-3 flex w-full flex-wrap gap-x-2 font-label-mono md:mt-0 md:w-auto md:flex"
+      class="mt-3 flex w-full flex-wrap gap-x-4 text-sm font-medium md:mt-0 md:w-auto md:flex"
     >
       {menus.map(({ name, url }) => (
         <a
           href={url}
           aria-current={pathname === url ? "page" : section === url ? "location" : undefined}
           class:list={[
-            "inline-flex min-h-11 items-center px-2 hover:underline underline-offset-4",
+            "inline-flex min-h-11 items-center px-2 last:pr-0 hover:underline underline-offset-4",
             section === url
-              ? "font-label-mono-bold underline"
-              : "text-on-surface-variant dark:text-on-surface-variant-dark",
+              ? "underline"
+              : "text-on-surface-variant dark:text-zinc-300",
           ]}
         >
-          {name}
+          {name}{url === "/#contact" && <span aria-hidden="true" class="ml-1 text-[#ff8154]">↘</span>}
         </a>
       ))}
     </nav>
